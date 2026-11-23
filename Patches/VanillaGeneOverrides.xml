@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!--
+		Exceptions to the automatic rules. Use allowed=true for a gene the rules reject but that works
+		on animals, allowed=false for one they accept but that shouldn't go on animals.
+	-->
+
+	<!-- Pure metabolism gene: no other property, so the rules see no effect, but it lowers hunger. -->
+	<Operation Class="PatchOperationAddModExtension">
+		<xpath>Defs/GeneDef[defName="ArchiteMetabolism"]</xpath>
+		<value>
+			<li Class="AnimalXenogerms.AnimalGeneExtension">
+				<allowed>true</allowed>
+			</li>
+		</value>
+	</Operation>
+
+</Patch>

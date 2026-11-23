@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+	<name>Animal Xenogerms</name>
+	<author>JK</author>
+	<packageId>jk.animalxenogerms</packageId>
+	<supportedVersions>
+		<li>1.7</li>
+	</supportedVersions>
+	<modDependencies>
+		<li>
+			<packageId>brrainz.harmony</packageId>
+			<displayName>Harmony</displayName>
+			<steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
+		</li>
+		<li>
+			<packageId>Ludeon.RimWorld.Biotech</packageId>
+			<displayName>Biotech</displayName>
+		</li>
+	</modDependencies>
+	<loadAfter>
+		<li>brrainz.harmony</li>
+		<li>Ludeon.RimWorld.Biotech</li>
+		<li>OskarPotocki.VanillaFactionsExpanded.Core</li>
+		<li>VanillaExpanded.VPsycastsE</li>
+		<li>sarg.alphagenes</li>
+		<li>RedMattis.BigSmall.Core</li>
+	</loadAfter>
+	<description>Lets animals carry the same genes as people. Xenogerms can be implanted in animals with the usual surgery, as long as every gene in them is compatible with animals.
+
+Compatible genes are marked with a paw in every gene view, the gene assembler shows whether the xenogerm being assembled is animal-compatible, and xenogerms and genepacks say so in their inspect text.
+
+Only genes that work on an animal body are compatible: stat, health, temperature, immunity, metabolism and similar genes. Appearance, skill, trait, ability and need genes are not.</description>
+</ModMetaData>

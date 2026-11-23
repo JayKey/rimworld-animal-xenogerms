@@ -1,0 +1,463 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!--
+		The natural genome: genes animals carry from birth as endogenes, because the gene describes what the species
+		already is (Source/AnimalXenogerms/NaturalGenes.cs). Each def is one rule: animals that match every condition
+		get the first gene of <genes> that is loaded and fits (all of them with <allGenes>true</allGenes>).
+
+		Conditions: races, excludedRaces, fleshTypes, statAtLeast, statAtMost, statAbove, statBelow (the species' own
+		base stats), laysEggs, swims (the species has a water movement cost), eatsCorpses, packAnimal, minBodySize,
+		sameProducts (the animal already yields the meat, leather and blood the gene would give).
+
+		<slots> names what a rule describes; once a rule has given a species a gene, later rules sharing a slot are
+		skipped for it. <compClasses> asks for a comp (full class name of its properties).
+
+		Only genes that work on animals, or that do nothing new on them, are used. Archite genes are never natural (they
+		aren't inherited). Rules with a higher <priority> pick first, and a gene that conflicts with one already picked
+		is dropped. Genes of other mods carry MayRequire, so a rule is simply empty without that mod.
+
+		Natural genes are active. So that an animal is exactly as strong as its species is without this mod, the
+		base of every animal is corrected by what its natural genes give: stats, capacities, pain and damage factors
+		(Source/AnimalXenogerms/NaturalBaseline.cs), and on its own species a natural gene costs no metabolism. A gene
+		whose numbers can't be undone (a factor of zero such as Unstoppable, a capacity cap, a forced trait) is
+		never used. What a gene does besides numbers stays: hibernation, cheek pouches, pollution stimulus, moving
+		through water, never getting food poisoning. Conditional stat bonuses aren't corrected either.
+	-->
+
+	<!-- ================= Temperature (from the species' own comfortable range) ================= -->
+
+	<AnimalXenogerms.NaturalGeneRuleDef>
+		<defName>AXG_Natural_ColdSuperTolerant</defName>
+		<label>arctic animals</label>
+		<genes><li>MinTemp_LargeDecrease</li></genes>
+		<statAtMost><ComfyTemperatureMin>-50</ComfyTemperatureMin></statAtMost>
+	</AnimalXenogerms.NaturalGeneRuleDef>
+
+	<AnimalXenogerms.NaturalGeneRuleDef>
+		<defName>AXG_Natural_ColdTolerant</defName>
+		<label>cold-climate animals</label>
+		<genes><li>MinTemp_SmallDecrease</li></genes>
+		<statAtMost><ComfyTemperatureMin>-35</ComfyTemperatureMin></statAtMost>
+		<statAbove><ComfyTemperatureMin>-50</ComfyTemperatureMin></statAbove>
+	</AnimalXenogerms.NaturalGeneRuleDef>
+
+	<AnimalXenogerms.NaturalGeneRuleDef>
+		<defName>AXG_Natural_HeatSuperTolerant</defName>
+		<label>desert animals</label>
+		<genes><li>MaxTemp_LargeIncrease</li></genes>
+		<statAtLeast><ComfyTemperatureMax>60</ComfyTemperatureMax></statAtLeast>
+	</AnimalXenogerms.NaturalGeneRuleDef>
+
+	<AnimalXenogerms.NaturalGeneRuleDef>
+		<defName>AXG_Natural_HeatTolerant</defName>
+		<label>hot-climate animals</label>
+		<genes><li>MaxTemp_SmallIncrease</li></genes>
+		<statAtLeast><ComfyTemperatureMax>50</ComfyTemperatureMax></statAtLeast>
+		<statBelow><ComfyTemperatureMax>60</ComfyTemperatureMax></statBelow>
+	</AnimalXenogerms.NaturalGeneRuleDef>
+
+	<AnimalXenogerms.NaturalGeneRuleDef>
+		<defName>AXG_Natural_FrostbiteResistant</defName>
+		<label>arctic animals</label>
+		<genes><li MayRequire="sarg.alphagenes">AG_FrostbiteResistance</li></genes>
+		<statAtMost><ComfyTemperatureMin>-50</ComfyTemperatureMin></statAtMost>
+	</AnimalXenogerms.NaturalGeneRuleDef>
+
+	<!-- ================= Speed ================= -->
+
+	<AnimalXenogerms.NaturalGeneRuleDef>
+		<defName>AXG_Natural_VeryFastRunner</defName>
+		<label>the fastest animals</label>
+		<genes><li>MoveSpeed_VeryQuick</li></genes>
+		<statAtLeast><MoveSpeed>6.5</MoveSpeed></statAtLeast>
+	</AnimalXenogerms.NaturalGeneRuleDef>
+
+	<AnimalXenogerms.NaturalGeneRuleDef>
+		<defName>AXG_Natural_FastRunner</defName>
+		<label>fast animals</label>
+		<genes><li>MoveSpeed_Quick</li></genes>
+		<statAtLeast><MoveSpeed>5.5</MoveSpeed></statAtLeast>
+		<statBelow><MoveSpeed>6.5</MoveSpeed></statBelow>
+	</AnimalXenogerms.NaturalGeneRuleDef>
+
+	<!-- ================= Toxins and pollution ================= -->
+
+	<AnimalXenogerms.NaturalGeneRuleDef>
+		<defName>AXG_Natural_ToxImmune</defName>
+		<slots><li>Tox</li></slots>
+		<label>tox-immune animals</label>
+		<genes><li>ToxResist_Total</li></genes>
+		<statAtLeast><ToxicResistance>1</ToxicResistance></statAtLeast>
+	</AnimalXenogerms.NaturalGeneRuleDef>
+
+	<AnimalXenogerms.NaturalGeneRuleDef>
+		<defName>AXG_Natural_ToxResistant</defName>
+		<slots><li>Tox</li></slots>
+		<label>tox-resistant animals</label>
+		<genes><li>ToxResist_Partial</li></genes>
+		<statAtLeast><ToxicResistance>0.75</ToxicResistance></statAtLeast>
+		<statBelow><ToxicResistance>1</ToxicResistance></statBelow>
+	</AnimalXenogerms.NaturalGeneRuleDef>
+
+	<AnimalXenogerms.NaturalGeneRuleDef>
+		<defName>AXG_Natural_AntitoxicLungsTotal</defName>
+		<slots><li>ToxEnvironment</li></slots>
+		<label>pollution-proof animals</label>
+		<genes><li>ToxicEnvironmentResistance_Total</li></genes>
+		<statAtLeast><ToxicEnvironmentResistance>1</ToxicEnvironmentResistance></statAtLeast>
+	</AnimalXenogerms.NaturalGeneRuleDef>
+
+	<AnimalXenogerms.NaturalGeneRuleDef>
+		<defName>AXG_Natural_AntitoxicLungsPartial</defName>
+		<slots><li>ToxEnvironment</li></slots>
+		<label>pollution-resistant animals</label>
+		<genes><li>ToxicEnvironmentResistance_Partial</li></genes>
+		<statAtLeast><ToxicEnvironmentResistance>0.5</ToxicEnvironmentResistance></statAtLeast>
+		<statBelow><ToxicEnvironmentResistance>1</ToxicEnvironmentResistance></statBelow>
+	</AnimalXenogerms.NaturalGeneRuleDef>
+
+	<AnimalXenogerms.NaturalGeneRuleDef>
+		<defName>AXG_Natural_PollutionStimulus</defName>
+		<label>animals of polluted land</label>
+		<genes><li>PollutionRush</li></genes>
+		<statAtLeast><ToxicEnvironmentResistance>1</ToxicEnvironmentResistance></statAtLeast>
+	</AnimalXenogerms.NaturalGeneRuleDef>
+
+	<!-- ================= Body and habits ================= -->
+
+	<!-- VRE Saurid's gene first; Alpha Genes' one adds a visible "oviparous" hediff to females. Both only act on a
+	     pawn with a vanilla pregnancy, which an egg layer never has. -->
+	<AnimalXenogerms.NaturalGeneRuleDef>
+		<defName>AXG_Natural_EggLaying</defName>
+		<label>egg layers</label>
+		<genes>
+			<li MayRequire="vanillaracesexpanded.saurid">VRESaurids_Oviparous</li>
+			<li MayRequire="sarg.alphagenes">AG_EggLaying</li>
+		</genes>
+		<laysEggs>true</laysEggs>
+	</AnimalXenogerms.NaturalGeneRuleDef>
+
+	<AnimalXenogerms.NaturalGeneRuleDef>
+		<defName>AXG_Natural_Swimmer</defName>
+		<label>swimmers</label>
+		<genes><li>WebbedPhalanges</li></genes>
+		<swims>true</swims>
+	</AnimalXenogerms.NaturalGeneRuleDef>
+
+	<AnimalXenogerms.NaturalGeneRuleDef>
+		<defName>AXG_Natural_StrongStomach</defName>
+		<slots><li>Stomach</li></slots>
+		<label>carrion eaters</label>
+		<genes><li>StrongStomach</li></genes>
+		<eatsCorpses>true</eatsCorpses>
+	</AnimalXenogerms.NaturalGeneRuleDef>
+
+	<AnimalXenogerms.NaturalGeneRuleDef>
+		<defName>AXG_Natural_VacuumResistant</defName>
+		<slots><li>Vacuum</li></slots>
+		<label>vacuum-resistant animals</label>
+		<genes><li MayRequire="Ludeon.RimWorld.Odyssey">VacuumResistance_Partial</li></genes>
+		<statAtLeast><VacuumResistance>0.45</VacuumResistance></statAtLeast>
+	</AnimalXenogerms.NaturalGeneRuleDef>
+
+	<AnimalXenogerms.NaturalGeneRuleDef>
+		<defName>AXG_Natural_PackMule</defName>
+		<label>pack animals</label>
+		<genes><li MayRequire="sarg.alphagenes">AG_PackMule</li></genes>
+		<packAnimal>true</packAnimal>
+	</AnimalXenogerms.NaturalGeneRuleDef>
+
+	<!-- Flesh, leather and blood genes go to the animals that already yield exactly that, so nothing changes when
+	     they are butchered or bleed: pork flesh and pigskin on pigs, insect flesh and bug blood on insectoids... -->
+	<AnimalXenogerms.NaturalGeneRuleDef>
+		<defName>AXG_Natural_BodyProducts</defName>
+		<label>animals made of it</label>
+		<allGenes>true</allGenes>
+		<sameProducts>true</sameProducts>
+		<genes>
+			<li MayRequire="vanillaracesexpanded.pigskin">VRE_PorkFlesh</li>
+			<li MayRequire="vanillaracesexpanded.pigskin">VRE_PigSkin</li>
+			<li MayRequire="vanillaracesexpanded.insector">VRE_InsectFlesh</li>
+			<li MayRequire="vanillaracesexpanded.insector">VRE_BugBlood</li>
+			<li MayRequire="sarg.alphagenes">AG_InsectBlood</li>
+			<li MayRequire="vanillaracesexpanded.genie">VRE_BlueBlood</li>
+			<li MayRequire="vanillaracesexpanded.fungoid">VRE_RotBlood</li>
+			<li MayRequire="sarg.alphagenes">AG_ChemfuelBlood</li>
+			<li MayRequire="sarg.alphagenes">AG_SlimeBlood</li>
+			<li MayRequire="sarg.alphagenes">AG_TarBlood</li>
+			<li MayRequire="sarg.alphagenes">AG_FirefoamBlood</li>
+			<li MayRequire="sarg.alphagenes">AG_PebbleBlood</li>
+			<li MayRequire="sarg.alphagenes">AG_WaterBlood</li>
+			<li MayRequire="sarg.alphagenes">AG_CryoBlood</li>
+			<li MayRequire="sarg.alphagenes">AG_ForsakenBlood</li>
+			<li MayRequire="sarg.alphagenes">AG_JellyFlesh</li>
+			<li MayRequire="sarg.alphagenes">AG_ChocolateFlesh</li>
+			<li MayRequire="sarg.alphagenes,sarg.alphabiomes">AG_MagicMushroomFlesh</li>
+			<li MayRequire="sarg.alphagenes,sarg.alphaanimals">AG_AerofleetFlesh</li>
+			<li MayRequire="sarg.alphagenes,sarg.alphaanimals">AG_PlantFlesh</li>
+			<li MayRequire="sarg.alphagenes,sarg.alphaanimals">AG_OcularFlesh</li>
+			<li MayRequire="sarg.alphagenes,Ludeon.RimWorld.Anomaly">AG_TwistedFlesh</li>
+			<li MayRequire="sarg.alphagenes,VanillaExpanded.VAEWaste">AG_WasteFlesh</li>
+			<li MayRequire="sarg.alphagenes">AG_WoolLeather</li>
+			<li MayRequire="sarg.alphagenes">AG_WoodLeather</li>
+			<li MayRequire="sarg.alphagenes">AG_ClothLeather</li>
+			<li MayRequire="sarg.alphagenes,sarg.alphaanimals">AG_AerofleetLeather</li>
+			<li MayRequire="sarg.alphagenes,sarg.alphaanimals">AG_ChitinLeather</li>
+			<li MayRequire="sarg.alphagenes,sarg.alphaanimals">AG_BlackChitinLeather</li>
+			<li MayRequire="sarg.alphagenes,OskarPotocki.VFE.Insectoid2">AG_InsectoidChitinLeather</li>
+		</genes>
+	</AnimalXenogerms.NaturalGeneRuleDef>
+
+	<!-- ================= Insectoids ================= -->
+	<!--
+		Insectoid flesh, including Vanilla Genetics Expanded's insectoid hybrids. With Vanilla Races Expanded -
+		Insector its insect genes describe them; without it the nearest vanilla gene does. These rules pick before
+		the general ones (priority) and take their slots. Every gene here only changes numbers, which the base
+		correction undoes, or does nothing an insectoid doesn't already do. Left out because they would change how
+		insectoids behave: hypothermic slowdown (its own cold damage would add to the insectoid's), heatshock
+		(replaces heatstroke), insect pheromones (who attacks whom), jelly, chemfuel and acid sacks (production,
+		explosions), colossal and microsized (a hunger change the correction doesn't cover).
+	-->
+
+	<AnimalXenogerms.NaturalGeneRuleDef>
+		<defName>AXG_Natural_Insect_Detoxifier</defName>
+		<label>insectoids immune to toxins</label>
+		<priority>10</priority>
+		<slots><li>Tox</li><li>ToxEnvironment</li></slots>
+		<genes><li MayRequire="vanillaracesexpanded.insector">VRE_DetoxifierTubules</li></genes>
+		<fleshTypes>
+			<li>Insectoid</li>
+			<li MayRequire="vanillaexpanded.vgeneticse">GR_Insectoid</li>
+		</fleshTypes>
+		<statAtLeast><ToxicResistance>1</ToxicResistance></statAtLeast>
+	</AnimalXenogerms.NaturalGeneRuleDef>
+
+	<AnimalXenogerms.NaturalGeneRuleDef>
+		<defName>AXG_Natural_Insect_Chitin</defName>
+		<label>armored insectoids</label>
+		<priority>10</priority>
+		<slots><li>Armor</li></slots>
+		<genes>
+			<li MayRequire="vanillaracesexpanded.insector">VRE_HardenedChitin</li>
+			<li>Robust</li>
+		</genes>
+		<fleshTypes>
+			<li>Insectoid</li>
+			<li MayRequire="vanillaexpanded.vgeneticse">GR_Insectoid</li>
+		</fleshTypes>
+		<statAtLeast><ArmorRating_Sharp>0.6</ArmorRating_Sharp></statAtLeast>
+	</AnimalXenogerms.NaturalGeneRuleDef>
+
+	<!-- Regenerating insectoids (queens and the like). Picks before the cuticle shell: the two genes exclude each other. -->
+	<AnimalXenogerms.NaturalGeneRuleDef>
+		<defName>AXG_Natural_Insect_Peptides</defName>
+		<label>regenerating insectoids</label>
+		<priority>11</priority>
+		<slots><li>Healing</li></slots>
+		<genes>
+			<li MayRequire="vanillaracesexpanded.insector">VRE_AntimicrobialPeptides</li>
+			<li>WoundHealing_Fast</li>
+		</genes>
+		<fleshTypes>
+			<li>Insectoid</li>
+			<li MayRequire="vanillaexpanded.vgeneticse">GR_Insectoid</li>
+		</fleshTypes>
+		<compClasses><li>VEF.AnimalBehaviours.CompProperties_Regeneration</li></compClasses>
+	</AnimalXenogerms.NaturalGeneRuleDef>
+
+	<!-- Immunity to people's diseases, which animals don't catch anyway: it describes the shell. -->
+	<AnimalXenogerms.NaturalGeneRuleDef>
+		<defName>AXG_Natural_Insect_CuticleShell</defName>
+		<label>insectoids</label>
+		<priority>10</priority>
+		<genes><li MayRequire="vanillaracesexpanded.insector">VRE_CuticleShell</li></genes>
+		<fleshTypes>
+			<li>Insectoid</li>
+			<li MayRequire="vanillaexpanded.vgeneticse">GR_Insectoid</li>
+		</fleshTypes>
+	</AnimalXenogerms.NaturalGeneRuleDef>
+
+	<AnimalXenogerms.NaturalGeneRuleDef>
+		<defName>AXG_Natural_Insect_Senses</defName>
+		<label>insectoids</label>
+		<priority>10</priority>
+		<slots><li>Vision</li></slots>
+		<genes>
+			<li MayRequire="vanillaracesexpanded.insector,OskarPotocki.VFE.Insectoid2">VRE_InfraredSensors</li>
+			<li>DarkVision</li>
+		</genes>
+		<fleshTypes>
+			<li>Insectoid</li>
+			<li MayRequire="vanillaexpanded.vgeneticse">GR_Insectoid</li>
+		</fleshTypes>
+	</AnimalXenogerms.NaturalGeneRuleDef>
+
+	<AnimalXenogerms.NaturalGeneRuleDef>
+		<defName>AXG_Natural_Insect_Midgut</defName>
+		<label>insectoids that eat anything</label>
+		<priority>10</priority>
+		<slots><li>Stomach</li></slots>
+		<genes><li MayRequire="vanillaracesexpanded.insector">VRE_RobustMidgut</li></genes>
+		<fleshTypes>
+			<li>Insectoid</li>
+			<li MayRequire="vanillaexpanded.vgeneticse">GR_Insectoid</li>
+		</fleshTypes>
+		<eatsCorpses>true</eatsCorpses>
+	</AnimalXenogerms.NaturalGeneRuleDef>
+
+	<!-- Only insectoids that can't burn at all, so the gene's "doesn't panic when on fire" never comes up. -->
+	<AnimalXenogerms.NaturalGeneRuleDef>
+		<defName>AXG_Natural_Insect_Fireproof</defName>
+		<label>insectoids that don't burn</label>
+		<priority>10</priority>
+		<genes>
+			<li MayRequire="vanillaracesexpanded.insector,OskarPotocki.VFE.Insectoid2">VRE_PyroResistantChitin</li>
+			<li>FireResistant</li>
+		</genes>
+		<fleshTypes>
+			<li>Insectoid</li>
+			<li MayRequire="vanillaexpanded.vgeneticse">GR_Insectoid</li>
+		</fleshTypes>
+		<statAtMost><Flammability>0.1</Flammability></statAtMost>
+	</AnimalXenogerms.NaturalGeneRuleDef>
+
+	<AnimalXenogerms.NaturalGeneRuleDef>
+		<defName>AXG_Natural_Insect_SealedExoskeleton</defName>
+		<label>vacuum-proof insectoids</label>
+		<priority>10</priority>
+		<slots><li>Vacuum</li></slots>
+		<genes><li MayRequire="vanillaexpanded.gravship2,OskarPotocki.VFE.Insectoid2">VGE_Gene_SealedExoskeleton</li></genes>
+		<fleshTypes>
+			<li>Insectoid</li>
+			<li MayRequire="vanillaexpanded.vgeneticse">GR_Insectoid</li>
+		</fleshTypes>
+		<statAtLeast><VacuumResistance>1</VacuumResistance></statAtLeast>
+	</AnimalXenogerms.NaturalGeneRuleDef>
+
+	<!-- The acidspitter already has this very ability; the gene names it and adds nothing. -->
+	<AnimalXenogerms.NaturalGeneRuleDef>
+		<defName>AXG_Natural_Insect_AcidGlands</defName>
+		<label>acidspitters</label>
+		<priority>10</priority>
+		<genes><li MayRequire="vanillaracesexpanded.insector,OskarPotocki.VFE.Insectoid2">VRE_AcidGlands</li></genes>
+		<races><li MayRequire="OskarPotocki.VFE.Insectoid2">VFEI2_Acidspitter</li></races>
+	</AnimalXenogerms.NaturalGeneRuleDef>
+
+	<!-- ================= By species ================= -->
+
+	<!-- Night hunters. -->
+	<AnimalXenogerms.NaturalGeneRuleDef>
+		<defName>AXG_Natural_DarkVision</defName>
+		<slots><li>Vision</li></slots>
+		<label>night hunters</label>
+		<genes><li>DarkVision</li></genes>
+		<races>
+			<li>Cat</li>
+			<li>Cougar</li>
+			<li>Panther</li>
+			<li>Lynx</li>
+			<li>Fox_Arctic</li>
+			<li>Fox_Fennec</li>
+			<li>Fox_Red</li>
+			<li>Wolf_Arctic</li>
+			<li>Wolf_Timber</li>
+			<li>Warg</li>
+			<li>Raccoon</li>
+			<li>Rat</li>
+			<li MayRequire="Ludeon.RimWorld.Biotech">WasteRat</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Cat_Scimitar</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Tiger</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Wolf_Great</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">BogHound</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Badger</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Mink</li>
+		</races>
+	</AnimalXenogerms.NaturalGeneRuleDef>
+
+	<AnimalXenogerms.NaturalGeneRuleDef>
+		<defName>AXG_Natural_ReducedPain</defName>
+		<label>animals that fight through pain</label>
+		<genes><li>Pain_Reduced</li></genes>
+		<races>
+			<li>Warg</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Wolverine</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Badger</li>
+		</races>
+	</AnimalXenogerms.NaturalGeneRuleDef>
+
+	<AnimalXenogerms.NaturalGeneRuleDef>
+		<defName>AXG_Natural_StrongImmunity</defName>
+		<label>scavengers</label>
+		<genes><li>Immunity_Strong</li></genes>
+		<races>
+			<li>Rat</li>
+			<li>Raccoon</li>
+			<li MayRequire="Ludeon.RimWorld.Biotech">WasteRat</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Vulture</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Crow</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Megavole</li>
+		</races>
+	</AnimalXenogerms.NaturalGeneRuleDef>
+
+	<AnimalXenogerms.NaturalGeneRuleDef>
+		<defName>AXG_Natural_FastHealing</defName>
+		<slots><li>Healing</li></slots>
+		<label>lizards</label>
+		<genes><li>WoundHealing_Fast</li></genes>
+		<races>
+			<li>Iguana</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">MonitorLizard</li>
+		</races>
+	</AnimalXenogerms.NaturalGeneRuleDef>
+
+	<AnimalXenogerms.NaturalGeneRuleDef>
+		<defName>AXG_Natural_Feline</defName>
+		<label>cats</label>
+		<allGenes>true</allGenes>
+		<genes>
+			<li MayRequireAnyOf="JA.LionsandTigers,zal.lionsandtigers">JAR_FelineClaws</li>
+			<li MayRequireAnyOf="JA.LionsandTigers,zal.lionsandtigers">JAR_PrideHunter</li>
+		</genes>
+		<races>
+			<li>Cat</li>
+			<li>Cougar</li>
+			<li>Panther</li>
+			<li>Lynx</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Cat_Scimitar</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">Tiger</li>
+		</races>
+	</AnimalXenogerms.NaturalGeneRuleDef>
+
+	<AnimalXenogerms.NaturalGeneRuleDef>
+		<defName>AXG_Natural_Clean</defName>
+		<label>cats</label>
+		<genes><li MayRequire="sarg.alphagenes">AG_Clean</li></genes>
+		<races>
+			<li>Cat</li>
+		</races>
+	</AnimalXenogerms.NaturalGeneRuleDef>
+
+	<AnimalXenogerms.NaturalGeneRuleDef>
+		<defName>AXG_Natural_Hibernation</defName>
+		<label>bears</label>
+		<genes><li MayRequire="Goji.GojisMiscGenes">Goji_Hibernation</li></genes>
+		<races>
+			<li>Bear_Grizzly</li>
+			<li>Bear_Polar</li>
+		</races>
+	</AnimalXenogerms.NaturalGeneRuleDef>
+
+	<AnimalXenogerms.NaturalGeneRuleDef>
+		<defName>AXG_Natural_CheekPouch</defName>
+		<label>small rodents</label>
+		<genes><li MayRequire="Goji.GojisMiscGenes">Goji_CheekPouch</li></genes>
+		<races>
+			<li>Chinchilla</li>
+			<li>GuineaPig</li>
+			<li>Squirrel</li>
+			<li MayRequire="Ludeon.RimWorld.Odyssey">PrairieDog</li>
+		</races>
+	</AnimalXenogerms.NaturalGeneRuleDef>
+
+</Defs>

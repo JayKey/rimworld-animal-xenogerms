@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<!-- Vanilla Psycasts Expanded integration. Loaded only when VPE is active (LoadFolders.xml). -->
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<LangVersion>14</LangVersion>
+		<AssemblyName>AnimalXenogerms.VPE</AssemblyName>
+		<RootNamespace>AnimalXenogerms.VPE</RootNamespace>
+		<OutputPath>../../1.7/Mods/VPE/Assemblies/</OutputPath>
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<GenerateDependencyFile>false</GenerateDependencyFile>
+		<DebugType>none</DebugType>
+		<Nullable>disable</Nullable>
+		<ImplicitUsings>disable</ImplicitUsings>
+		<Version>0.1.0</Version>
+		<!-- Steam workshop folder with Vanilla Psycasts Expanded and Vanilla Expanded Framework; override with -p:WorkshopDir=... -->
+		<WorkshopDir Condition="'$(WorkshopDir)' == ''">$(HOME)/.steam/steam/steamapps/workshop/content/294100</WorkshopDir>
+	</PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="Lib.Harmony" Version="3.0.0-rc.4" ExcludeAssets="runtime" />
+		<PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.4995-unstable" ExcludeAssets="runtime" />
+	</ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="../AnimalXenogerms/AnimalXenogerms.csproj" Private="false" />
+		<Reference Include="VanillaPsycastsExpanded">
+			<HintPath>$(WorkshopDir)/2842502659/1.7/Assemblies/VanillaPsycastsExpanded.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="VEF">
+			<HintPath>$(WorkshopDir)/2023507013/1.7/Assemblies/VEF.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+	</ItemGroup>
+</Project>

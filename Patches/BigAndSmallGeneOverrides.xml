@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!--
+		Big and Small. The automatic rules read its PawnExtension (see foreignExtensions in Defs/AnimalGeneRules.xml);
+		these are exceptions they can't judge.
+	-->
+
+	<!--
+		Pilot genes add a "Piloted" hediff whose code expects a person. Source/AnimalXenogerms/Patches/PilotPatches.cs
+		makes it work on animals: the pilot rides inside, consciousness changes as on people, and with Vanilla
+		Expanded Framework the piloted animal can be drafted.
+	-->
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>Defs/GeneDef[defName="BS_Pilotable" or defName="BS_PilotableSameSize" or defName="BS_PilotRequired" or defName="BS_PilotAssistible"]</xpath>
+		<value>
+			<li Class="AnimalXenogerms.AnimalGeneExtension">
+				<allowed>true</allowed>
+			</li>
+		</value>
+	</Operation>
+
+</Patch>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<!-- Psycasts an animal may learn but not cast. Each one throws or misbehaves with an animal caster
+	     (audit in docs/audit-vpe.md). Other mods can patch this list. -->
+	<AnimalXenogerms.VPE.AnimalPsycastRulesDef>
+		<defName>AnimalXenogerms_PsycastRules</defName>
+		<deniedForAnimals>
+			<li>VPE_Corpsetalk</li>       <!-- reads the caster's skills -->
+			<li>VPE_CraftPsyRing</li>     <!-- reads the caster's apparel -->
+			<li>VPE_Killskip</li>         <!-- leaves a static flag set that breaks melee for every pawn without skills -->
+			<li>VPE_WordofAnimals</li>    <!-- recruit/bond code reads the caster's traits -->
+			<li>VPE_MindWipe</li>         <!-- sets the target's ideoligion to the caster's (none) -->
+		</deniedForAnimals>
+	</AnimalXenogerms.VPE.AnimalPsycastRulesDef>
+</Defs>

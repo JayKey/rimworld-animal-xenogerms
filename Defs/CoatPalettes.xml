@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!--
+		Natural coats per species (Source/AnimalXenogerms/Coats.cs). Each coat is a hair color gene and one of:
+		  <original>true</original>  the species' own texture, unchanged;
+		  <variant>N</variant>       vanilla's alternate graphic number N of the species (0 is the first);
+		  neither                    the texture repainted in the gene's color.
+		With variants, an animal gets the gene of the look vanilla shows for it, so vanilla's own mix of looks stays.
+		Without variants, <weight> says how common a coat is among new animals; animals from older saves get the
+		original. Young inherit the coat like any gene; with two coat genes one is active.
+	-->
+
+	<!-- Vanilla: Horse (base) and Horse1..Horse6. -->
+	<AnimalXenogerms.CoatPaletteDef>
+		<defName>AXG_Coats_Horse</defName>
+		<races><li>Horse</li></races>
+		<coats>
+			<li><gene>Hair_Gray</gene><original>true</original></li>          <!-- light gray -->
+			<li><gene>Hair_ReddishBrown</gene><variant>0</variant></li>       <!-- chestnut -->
+			<li><gene>AXG_Hair_Dun</gene><variant>1</variant></li>            <!-- dun -->
+			<li><gene>AXG_Hair_SteelGray</gene><variant>2</variant></li>      <!-- steel gray -->
+			<li><gene>Hair_DarkBlack</gene><variant>3</variant></li>          <!-- black -->
+			<li><gene>AXG_Hair_Tawny</gene><variant>4</variant></li>          <!-- light brown -->
+			<li><gene>Hair_DarkReddish</gene><variant>5</variant></li>        <!-- dark brown -->
+		</coats>
+	</AnimalXenogerms.CoatPaletteDef>
+
+	<!-- Vanilla: GuineaPig (base), GuineaPig1..3 and two tinted ones. -->
+	<AnimalXenogerms.CoatPaletteDef>
+		<defName>AXG_Coats_GuineaPig</defName>
+		<races><li>GuineaPig</li></races>
+		<coats>
+			<li><gene>Hair_Gray</gene><original>true</original></li>
+			<li><gene>AXG_Hair_Cream</gene><variant>0</variant></li>
+			<li><gene>AXG_Hair_SteelGray</gene><variant>1</variant></li>
+			<li><gene>AXG_Hair_Dun</gene><variant>2</variant></li>
+			<li><gene>Hair_DarkBrown</gene><variant>3</variant></li>
+			<li><gene>Hair_DarkBlack</gene><variant>4</variant></li>
+		</coats>
+	</AnimalXenogerms.CoatPaletteDef>
+
+	<!-- One look in vanilla: its own blue, and a darker and a lighter shade. -->
+	<AnimalXenogerms.CoatPaletteDef>
+		<defName>AXG_Coats_Muffalo</defName>
+		<races><li>Muffalo</li></races>
+		<coats>
+			<li><gene>AXG_Hair_SlateBlue</gene><original>true</original><weight>2</weight></li>
+			<li><gene>AXG_Hair_StormBlue</gene><weight>1</weight></li>
+			<li><gene>AXG_Hair_MistBlue</gene><weight>1</weight></li>
+		</coats>
+	</AnimalXenogerms.CoatPaletteDef>
+
+</Defs>

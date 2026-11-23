@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!--
+		What genes about the mind do on animals (Source/AnimalXenogerms/AnimalMind.cs). One def per gene:
+		  trainChance     multiplies the chance of each training attempt
+		  tameChance      multiplies the chance of each taming attempt on the animal
+		  forgetSpeed     how fast trained skills and tameness fade (0.5 half as fast, 2 twice as fast, 0 never)
+		  learnsNew       false: learns nothing new, keeps what it knows
+		  trainability    steps the trainability level (none, intermediate, advanced) up or down
+		  noPen           doesn't roam, so it needs no pen
+		  revengeChance   multiplies the chance to turn on whoever hurts it
+		Several genes combine: factors multiply, steps add up. A gene with a def here is animal-compatible even if it
+		forces a trait, disables work or needs or causes mental breaks: those do nothing on an animal. Check a gene's
+		mod code for anything else before adding it.
+	-->
+
+	<!-- ================= Learning ================= -->
+
+	<AnimalXenogerms.AnimalMindGeneDef>
+		<defName>AXG_Mind_QuickStudy</defName>
+		<gene>Learning_Fast</gene>
+		<trainChance>1.5</trainChance>
+		<forgetSpeed>0.67</forgetSpeed>
+	</AnimalXenogerms.AnimalMindGeneDef>
+	<AnimalXenogerms.AnimalMindGeneDef>
+		<defName>AXG_Mind_SlowStudy</defName>
+		<gene>Learning_Slow</gene>
+		<trainChance>0.5</trainChance>
+		<forgetSpeed>2</forgetSpeed>
+	</AnimalXenogerms.AnimalMindGeneDef>
+	<AnimalXenogerms.AnimalMindGeneDef MayRequire="vanillaracesexpanded.insector">
+		<defName>AXG_Mind_HighGreyMatter</defName>
+		<gene>VRE_HighGreyMatter</gene>
+		<trainChance>1.5</trainChance>
+		<forgetSpeed>0.67</forgetSpeed>
+		<trainability>1</trainability>
+	</AnimalXenogerms.AnimalMindGeneDef>
+	<AnimalXenogerms.AnimalMindGeneDef MayRequire="vanillaracesexpanded.insector">
+		<defName>AXG_Mind_LowGreyMatter</defName>
+		<gene>VRE_LowGreyMatter</gene>
+		<trainChance>0.5</trainChance>
+		<forgetSpeed>2</forgetSpeed>
+		<trainability>-1</trainability>
+	</AnimalXenogerms.AnimalMindGeneDef>
+	<AnimalXenogerms.AnimalMindGeneDef MayRequire="vanillaquestsexpanded.ancients">
+		<defName>AXG_Mind_Genius</defName>
+		<gene>VQEA_Genius</gene>
+		<trainChance>2</trainChance>
+		<forgetSpeed>0.5</forgetSpeed>
+		<trainability>1</trainability>
+	</AnimalXenogerms.AnimalMindGeneDef>
+
+	<!-- Learns nothing new, forgets nothing: train the animal first, then implant. -->
+	<AnimalXenogerms.AnimalMindGeneDef MayRequire="vanillaracesexpanded.insector,OskarPotocki.VFE.Insectoid2">
+		<defName>AXG_Mind_SolidGreyMatter</defName>
+		<gene>VRE_SolidGreyMatter</gene>
+		<learnsNew>false</learnsNew>
+		<forgetSpeed>0</forgetSpeed>
+	</AnimalXenogerms.AnimalMindGeneDef>
+	<AnimalXenogerms.AnimalMindGeneDef MayRequire="vanillaracesexpanded.fungoid">
+		<defName>AXG_Mind_NoStudy</defName>
+		<gene>VRE_NoStudy</gene>
+		<learnsNew>false</learnsNew>
+		<forgetSpeed>0</forgetSpeed>
+	</AnimalXenogerms.AnimalMindGeneDef>
+	<AnimalXenogerms.AnimalMindGeneDef MayRequire="redmattis.bigsmall.core">
+		<defName>AXG_Mind_LearningNone</defName>
+		<gene>BS_Learning_None</gene>
+		<learnsNew>false</learnsNew>
+		<forgetSpeed>0</forgetSpeed>
+	</AnimalXenogerms.AnimalMindGeneDef>
+	<AnimalXenogerms.AnimalMindGeneDef MayRequire="redmattis.bigsmall.core">
+		<defName>AXG_Mind_EideticMemory</defName>
+		<gene>BS_PerfectMemory</gene>
+		<forgetSpeed>0</forgetSpeed>
+	</AnimalXenogerms.AnimalMindGeneDef>
+	<AnimalXenogerms.AnimalMindGeneDef MayRequire="redmattis.bigsmall.core">
+		<defName>AXG_Mind_VerySimpleMind</defName>
+		<gene>BS_VerySimpleMind</gene>
+		<trainChance>0.5</trainChance>
+		<trainability>-2</trainability>
+	</AnimalXenogerms.AnimalMindGeneDef>
+
+	<!-- ================= Temper ================= -->
+
+	<AnimalXenogerms.AnimalMindGeneDef>
+		<defName>AXG_Mind_DeadCalm</defName>
+		<gene>Aggression_DeadCalm</gene>
+		<noPen>true</noPen>
+		<revengeChance>0</revengeChance>
+	</AnimalXenogerms.AnimalMindGeneDef>
+	<AnimalXenogerms.AnimalMindGeneDef MayRequire="vanillaquestsexpanded.ancients">
+		<defName>AXG_Mind_Serene</defName>
+		<gene>VQEA_Serene</gene>
+		<noPen>true</noPen>
+		<revengeChance>0</revengeChance>
+	</AnimalXenogerms.AnimalMindGeneDef>
+	<AnimalXenogerms.AnimalMindGeneDef MayRequire="vanillaracesexpanded.insector">
+		<defName>AXG_Mind_Dormant</defName>
+		<gene>VRE_Dormant</gene>
+		<noPen>true</noPen>
+		<revengeChance>0</revengeChance>
+	</AnimalXenogerms.AnimalMindGeneDef>
+	<AnimalXenogerms.AnimalMindGeneDef>
+		<defName>AXG_Mind_KindInstinct</defName>
+		<gene>KindInstinct</gene>
+		<trainChance>1.25</trainChance>
+		<tameChance>1.25</tameChance>
+		<revengeChance>0</revengeChance>
+	</AnimalXenogerms.AnimalMindGeneDef>
+	<AnimalXenogerms.AnimalMindGeneDef MayRequire="vanillaracesexpanded.pigskin">
+		<defName>AXG_Mind_Coward</defName>
+		<gene>VRE_Coward</gene>
+		<tameChance>1.25</tameChance>
+		<revengeChance>0.5</revengeChance>
+	</AnimalXenogerms.AnimalMindGeneDef>
+	<AnimalXenogerms.AnimalMindGeneDef>
+		<defName>AXG_Mind_Aggressive</defName>
+		<gene>Aggression_Aggressive</gene>
+		<trainChance>0.75</trainChance>
+		<tameChance>0.75</tameChance>
+		<revengeChance>2</revengeChance>
+	</AnimalXenogerms.AnimalMindGeneDef>
+	<AnimalXenogerms.AnimalMindGeneDef>
+		<defName>AXG_Mind_HyperAggressive</defName>
+		<gene>Aggression_HyperAggressive</gene>
+		<trainChance>0.5</trainChance>
+		<tameChance>0.5</tameChance>
+		<revengeChance>4</revengeChance>
+	</AnimalXenogerms.AnimalMindGeneDef>
+	<AnimalXenogerms.AnimalMindGeneDef MayRequire="vanillaracesexpanded.archon">
+		<defName>AXG_Mind_ExtremelyAggressive</defName>
+		<gene>VRE_Aggression_ExtremelyAggressive</gene>
+		<trainChance>0.5</trainChance>
+		<tameChance>0.5</tameChance>
+		<revengeChance>4</revengeChance>
+	</AnimalXenogerms.AnimalMindGeneDef>
+	<AnimalXenogerms.AnimalMindGeneDef MayRequire="vanillaracesexpanded.insector,OskarPotocki.VFE.Insectoid2">
+		<defName>AXG_Mind_Volatile</defName>
+		<gene>VRE_InsectVolatile</gene>
+		<trainChance>0.5</trainChance>
+		<tameChance>0.5</tameChance>
+		<revengeChance>4</revengeChance>
+	</AnimalXenogerms.AnimalMindGeneDef>
+
+	<!-- Always finds its way home. -->
+	<AnimalXenogerms.AnimalMindGeneDef MayRequire="goji.gojismiscgenes">
+		<defName>AXG_Mind_RouteMemory</defName>
+		<gene>Goji_RouteMemory</gene>
+		<noPen>true</noPen>
+	</AnimalXenogerms.AnimalMindGeneDef>
+
+</Defs>

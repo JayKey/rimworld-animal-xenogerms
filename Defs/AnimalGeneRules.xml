@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!-- Data for the automatic compatibility rules (AnimalGeneCompat.cs). Other mods can patch these lists. -->
+	<AnimalXenogerms.AnimalGeneRulesDef>
+		<defName>AnimalXenogerms_Rules</defName>
+
+		<!-- Hidden on animals (showOnAnimals=false) but they do act on animals. -->
+		<animalEffectiveStats>
+			<li>RestFallRateFactor</li>   <!-- Need_Rest: sleep genes -->
+			<li>CancerRate</li>           <!-- hediff givers: instability genes -->
+			<li>LifespanFactor</li>       <!-- birthday aging -->
+			<li>PsychicSensitivity</li>
+		</animalEffectiveStats>
+
+		<!-- Shown on animals but only matter to humanlikes. -->
+		<humanlikeOnlyStats>
+			<li>PawnBeauty</li>           <!-- social opinion only -->
+			<li MayRequire="RedMattis.BetterPrerequisites">SM_Minimum_Learning_Speed</li> <!-- Big and Small: skill learning -->
+		</humanlikeOnlyStats>
+
+		<!-- Gene classes whose code is safe on animals (docs/audit-tracker.md section 3). -->
+		<allowedGeneClasses>
+			<li>Gene_Clotting</li>
+			<li>Gene_Healing</li>
+			<li>Gene_PollutionRush</li>
+			<li MayRequire="RedMattis.BetterPrerequisites">BigAndSmall.ProductionGene</li>  <!-- chocolate, jelly: items into inventory or onto the ground -->
+			<li MayRequire="RedMattis.BetterPrerequisites">BigAndSmall.TrulyAgeless</li>   <!-- age mapped in AgingPatches.cs -->
+		</allowedGeneClasses>
+		<effectGeneClasses>
+			<li>Gene_Clotting</li>
+			<li>Gene_Healing</li>
+			<li>Gene_PollutionRush</li>
+			<li MayRequire="RedMattis.BetterPrerequisites">BigAndSmall.ProductionGene</li>
+			<li MayRequire="RedMattis.BetterPrerequisites">BigAndSmall.TrulyAgeless</li>
+		</effectGeneClasses>
+
+		<!-- Gene abilities (AnimalAbilities.cs): allowed when the verb and every comp are listed here, i.e. checked
+		     to work with an animal caster (no story, skills, ideology or psylink). Full class names. -->
+		<animalAbilityVerbs>
+			<li>RimWorld.Verb_CastAbility</li>
+			<li>RimWorld.Verb_CastAbilityJump</li>    <!-- longjump, wings -->
+			<li>RimWorld.Verb_CastAbilityTouch</li>
+		</animalAbilityVerbs>
+		<animalAbilityComps>
+			<li>RimWorld.CompProperties_AbilityFireSpew</li>
+			<li>RimWorld.CompProperties_AbilitySprayLiquid</li>       <!-- foam spray, acid spray, breaths -->
+			<li>RimWorld.CompProperties_AbilityLaunchProjectile</li>  <!-- piercing spine and other projectiles -->
+			<li>RimWorld.CompProperties_AbilityReleaseGas</li>
+			<li>RimWorld.CompProperties_AbilitySmokepop</li>
+			<li>RimWorld.CompProperties_AbilityGiveHediff</li>
+			<li>RimWorld.CompProperties_AbilityGiveMentalState</li>   <!-- animal warcall -->
+			<li>RimWorld.CompProperties_AbilityRequiresCapacity</li>
+			<li>RimWorld.CompProperties_AbilityHemogenCost</li>       <!-- paid with food without a hemogen gene (AbilityCostPatches.cs) -->
+			<li>RimWorld.CompProperties_AbilityFleckOnTarget</li>
+			<li>RimWorld.CompProperties_AbilityEffecterOnTarget</li>
+			<li>RimWorld.CompProperties_AbilityConnectingFleckLine</li>
+			<li>BigAndSmall.CompProperties_AbilityConeAttack</li>     <!-- Big and Small foam and sticky acid spray -->
+		</animalAbilityComps>
+
+		<!-- Genes that make a carrier lay eggs. On an animal that bears live young they turn a pregnancy into eggs of
+		     its own species (AnimalEggs.cs). The mods' own code for people is skipped for animals (EggGenePatches.cs). -->
+		<eggLayingGenes>
+			<li MayRequire="vanillaracesexpanded.saurid">VRESaurids_Oviparous</li>
+			<li MayRequire="sarg.alphagenes">AG_EggLaying</li>
+		</eggLayingGenes>
+
+		<!-- Other mods' gene extensions (ForeignExtensions.cs). A gene that sets any field not listed here stays off
+		     animals. -->
+		<foreignExtensions>
+			<li>
+				<extensionClass>BigAndSmall.PawnExtension</extensionClass>
+				<effectFields>
+					<li>sizeByAge</li>         <!-- Endless Growth; age mapped to life expectancy -->
+					<li>sizeByAgeMult</li>
+					<li>applyBodyHediff</li>
+					<li>applyPartHediff</li>
+					<li>butcherProducts</li>
+					<li>meatOverride</li>
+					<li>canWalkOnCreep</li>
+					<li>babyBirthCount</li>    <!-- multiple offspring, litter offspring: multiplies an animal's litter (LitterGenes.cs) -->
+				</effectFields>
+				<neutralFields>
+					<li>frequentUpdate</li>
+					<li>renderCacheOff</li>
+					<li>hideInGenePicker</li>
+					<li>preventDisfigurement</li>
+					<li>partsCanBeHarvested</li>
+					<li>disableSkillBelowAptitude</li>   <!-- simple mind: its code skips pawns without skills -->
+				</neutralFields>
+			</li>
+			<li>
+				<!-- Vanilla Expanded Framework (Vanilla Races Expanded, Alpha Genes and many more). -->
+				<extensionClass>VEF.Genes.GeneExtension</extensionClass>
+				<effectFields>
+					<li>customMeatThingDef</li>        <!-- flesh genes; swapped for the race's meat in ButcherPatches.cs -->
+					<li>customLeatherThingDef</li>     <!-- leather genes; swapped for the race's leather -->
+					<li>customBloodThingDef</li>       <!-- blood genes: filth, smears, icon, wound look -->
+					<li>customBloodSmearThingDef</li>
+					<li>customBloodIcon</li>
+					<li>customBloodEffect</li>
+					<li>customWoundsFromFleshtype</li>
+					<li>customVomitThingDef</li>
+					<li>customVomitEffect</li>
+					<li>diseaseProgressionFactor</li>
+					<li>pregnancySpeedFactor</li>      <!-- PawnUtility.BodyResourceGrowthSpeed, also for animal pregnancy -->
+					<li>sizeByAge</li>                 <!-- body size offset; age mapped to life expectancy -->
+					<li>moveSpeedFactorByTerrainTag</li>
+				</effectFields>
+				<neutralFields>
+					<li>renderCacheOff</li>
+					<li>backgroundPathEndogenes</li>
+					<li>backgroundPathXenogenes</li>
+					<li>backgroundPathArchite</li>
+					<li>hideGene</li>
+					<li>disableGeneExtraction</li>
+					<!-- Only the carrier's own thoughts (what counts as cannibalism, food binges, skills). -->
+					<li>defsTreatedAsHumanMeat</li>
+					<li>foodTypesTreatedAsHumanMeat</li>
+					<li>defsTreatedAsHumanLeather</li>
+					<li>foodBingeMentalBreakSelectionChanceFactor</li>
+					<li>doubleNegativeFoodThought</li>
+					<li>noSkillLoss</li>
+					<li>skillRecreation</li>
+					<li>globalSkillLossMultiplier</li>
+					<li>skillDegradation</li>
+					<li>thingSetMaker</li>             <!-- starting goodies for free colonists -->
+					<li>bodyScaleFactorsPerLifestages</li> <!-- keyed by humanlike life stages -->
+					<li>bodyScaleFactor</li>           <!-- obsolete -->
+					<li>headScaleFactor</li>           <!-- obsolete -->
+					<li>forGenderOnly</li>             <!-- read by its gene class, which the class rules judge -->
+					<!-- Hediffs VEF adds with the gene. Not judged yet: they neither count as an effect nor block, as
+					     before this rule existed. -->
+					<li>hediffToWholeBody</li>
+					<li>hediffsToBodyParts</li>
+				</neutralFields>
+				<!-- Not listed, so they keep a gene off animals: forceMale/forceFemale, forcedBodyType (reads story),
+				     fur and body graphics, applySkinColorWithGenes. -->
+			</li>
+		</foreignExtensions>
+	</AnimalXenogerms.AnimalGeneRulesDef>
+
+</Defs>

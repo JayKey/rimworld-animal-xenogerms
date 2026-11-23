@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+	<AXG_GeneCompatible>Zgodny ze zwierzętami.</AXG_GeneCompatible>
+	<AXG_GeneIncompatible>Niezgodny ze zwierzętami: {0}.</AXG_GeneIncompatible>
+
+	<AXG_Reason_ExplicitlyDenied>wykluczony ustawieniem moda</AXG_Reason_ExplicitlyDenied>
+	<AXG_Reason_Appearance>zmienia wygląd humanoida</AXG_Reason_Appearance>
+	<AXG_Reason_Voice>zastępuje głos</AXG_Reason_Voice>
+	<AXG_Reason_Skills>zmienia umiejętności lub pasje</AXG_Reason_Skills>
+	<AXG_Reason_Traits>wymusza cechę, która działa nie tylko przez statystyki</AXG_Reason_Traits>
+	<AXG_Reason_Abilities>jego zdolność wymaga rzucającego człowieka</AXG_Reason_Abilities>
+	<AXG_Reason_WorkTypes>wyłącza rodzaje pracy</AXG_Reason_WorkTypes>
+	<AXG_Reason_Needs>dodaje lub usuwa potrzeby</AXG_Reason_Needs>
+	<AXG_Reason_Mind>wywołuje załamania lub zdarzenia społeczne</AXG_Reason_Mind>
+	<AXG_Reason_Resource>używa zasobu, np. hemogenu</AXG_Reason_Resource>
+	<AXG_Reason_SpecialMechanics>opiera się na specjalnych mechanikach humanoidów</AXG_Reason_SpecialMechanics>
+	<AXG_Reason_OtherModMechanics>korzysta z mechanik innego moda, które nie działają u zwierząt</AXG_Reason_OtherModMechanics>
+	<AXG_Reason_NoEffectOnAnimals>nie działa na zwierzęta</AXG_Reason_NoEffectOnAnimals>
+
+	<AXG_GeneTraitsAsStats>U zwierząt wymuszona cecha działa przez swoje statystyki.</AXG_GeneTraitsAsStats>
+	<AXG_GeneCoatColor>U zwierząt zmienia umaszczenie.</AXG_GeneCoatColor>
+	<AXG_StatsReport_GeneTraits>Cechy z genów:</AXG_StatsReport_GeneTraits>
+
+	<AXG_AssemblerCompatible>Zgodny ze zwierzętami</AXG_AssemblerCompatible>
+	<AXG_AssemblerIncompatible>Niezgodny ze zwierzętami ({0})</AXG_AssemblerIncompatible>
+	<AXG_AssemblerCompatible_Tip>Wszystkie geny w tym ksenozarodku są zgodne ze zwierzętami, więc można go wszczepić zarówno zwierzętom, jak i ludziom.</AXG_AssemblerCompatible_Tip>
+	<AXG_AssemblerIncompatible_Tip>Ten ksenozarodek można wszczepić tylko ludziom. Te geny są niezgodne ze zwierzętami:</AXG_AssemblerIncompatible_Tip>
+
+	<AXG_InspectCompatible>Zgodny ze zwierzętami</AXG_InspectCompatible>
+	<AXG_InspectIncompatible>Niezgodny ze zwierzętami (genów: {0})</AXG_InspectIncompatible>
+
+	<AXG_CannotImplantInAnimal>{PAWN_labelShort} nie może otrzymać tego ksenozarodka: część jego genów jest niezgodna ze zwierzętami.</AXG_CannotImplantInAnimal>
+
+	<AXG_Setting_ShowPaw>Pokazuj łapkę na genach zgodnych ze zwierzętami</AXG_Setting_ShowPaw>
+	<AXG_Setting_ShowPaw_Desc>Rysuje małą łapkę w rogu każdego genu zgodnego ze zwierzętami w widokach genów, w monterze genów i w banku genów.</AXG_Setting_ShowPaw_Desc>
+	<AXG_Setting_RepaintCoats>Przemalowuj umaszczenie zwierząt</AXG_Setting_RepaintCoats>
+	<AXG_Setting_RepaintCoats_Desc>Gen koloru włosów przemalowuje teksturę zwierzęcia na swój kolor z zachowaniem cieniowania, więc ciemne zwierzę może stać się jasne. Wyłączone: kolor jest tylko nakładany na teksturę (jak w vanilli), co może ją przyciemnić, ale nie rozjaśnić. Zmiana widoczna po odświeżeniu grafiki zwierzęcia.</AXG_Setting_RepaintCoats_Desc>
+	<AXG_Setting_PsyfocusHeader>Psyfokus zwierząt z psylinkiem (Vanilla Psycasts Expanded)</AXG_Setting_PsyfocusHeader>
+	<AXG_Setting_PsyfocusHeader_Desc>Zwierzęta nie medytują, więc zwierzę z psylinkiem odzyskuje psyfokus samo: powoli cały czas i szybciej we śnie. Wartości to część tempa medytacji zwierzęcia (statystyka zysku psyfokusu z medytacji, którą podnoszą geny psychiczne). Zwykły spadek psyfokusu dalej działa.</AXG_Setting_PsyfocusHeader_Desc>
+	<AXG_Setting_PsyfocusAsleep>We śnie: {0} tempa medytacji</AXG_Setting_PsyfocusAsleep>
+	<AXG_Setting_PsyfocusAwake>Na jawie: {0} tempa medytacji</AXG_Setting_PsyfocusAwake>
+	<AXG_PsycastNotForAnimals>Zwierzęta nie mogą używać tego psycastu.</AXG_PsycastNotForAnimals>
+	<AXG_EjectPilot>Wysadź pilota</AXG_EjectPilot>
+	<AXG_EjectPilot_Desc>Wypuść pilota lub operatora z tego zwierzęcia.</AXG_EjectPilot_Desc>
+	<AXG_GenePilotDraftable>Z pilotem w środku zwierzę można draftować.</AXG_GenePilotDraftable>
+	<AXG_EggParentGenes>Geny rodziców: {0}</AXG_EggParentGenes>
+	<AXG_GeneAbilities>Zwierzęta mogą używać tej zdolności: same w walce albo na rozkaz po zdraftowaniu (jeśli coś innego pozwala je draftować).</AXG_GeneAbilities>
+	<AXG_AbilityTooHungry>{PAWN_labelShort} jest zbyt głodne: zwierzę płaci koszt hemogenu jedzeniem.</AXG_AbilityTooHungry>
+	<AXG_GeneButcherProducts>Z rzeźni wychodzi {0} zamiast mięsa i skóry zwierzęcia.</AXG_GeneButcherProducts>
+	<AXG_Setting_SizeVisual>Wielkość sprite'a zwierząt z genami rozmiaru: ciało +15% → obrazek +{0}, ciało +50% → obrazek +{1}</AXG_Setting_SizeVisual>
+	<AXG_Setting_SizeVisual_Desc>Big and Small i VEF rysują powiększone zwierzę realistycznie: obrazek rośnie mniej więcej jak pierwiastek sześcienny z rozmiaru ciała, więc gen Large (+15%) daje tylko około +5% obrazka. Ten suwak dokłada resztę u zwierząt z genami. Skrajnie z lewej: jak w tych modach; skrajnie z prawej: obrazek rośnie tyle co ciało.</AXG_Setting_SizeVisual_Desc>
+	<AXG_GeneAgeScaled>U zwierząt wiek liczony jest proporcjonalnie do długości życia gatunku.</AXG_GeneAgeScaled>
+	<AXG_NaturalGene>Gen naturalny gatunku ({0}): działa jak każdy gen, a baza gatunku jest obniżona dokładnie o to, co on daje, więc statystyki zwierzęcia są takie same jak bez niego. Tutaj nie kosztuje metabolizmu.</AXG_NaturalGene>
+	<AXG_Setting_NaturalGenes>Zwierzęta rodzą się z naturalnymi genami swojego gatunku</AXG_Setting_NaturalGenes>
+	<AXG_Setting_NaturalGenes_Desc>Każde zwierzę nosi geny opisujące jego gatunek, jako geny wrodzone: ptaki mają gen jajorodności (z modem, który taki dodaje), zwierzęta arktyczne tolerancję zimna, szybkie zwierzęta szybki bieg i tak dalej. Geny są aktywne, a baza gatunku jest skorygowana dokładnie o to, co dają, więc statystyki zwierzęcia zostają takie same jak bez nich; nie kosztują też gatunku metabolizmu. Przechodzą na młode. Zwierzęta ze starszych zapisów dostają je, gdy następnym razem znajdą się na mapie. Wyłączenie przestaje nadawać geny; zwierzęta, które już je mają, zachowują je.</AXG_Setting_NaturalGenes_Desc>
+	<AXG_GeneNaturalSomewhere>Niektóre zwierzęta mają go z natury.</AXG_GeneNaturalSomewhere>
+	<AXG_AnimalEggLabel>jajo: {0} (zapł.)</AXG_AnimalEggLabel>
+	<AXG_LaidEggs>{0} znosi: {1}.</AXG_LaidEggs>
+	<AXG_GeneLaysEggs>Zwierzę żyworodne zamiast rodzić znosi jaja własnego gatunku.</AXG_GeneLaysEggs>
+	<AXG_GeneLitter>U zwierzęcia mnoży miot matki albo liczbę zapłodnionych jaj: średnio x{0}.</AXG_GeneLitter>
+	<AXG_Mind_OnAnimals>U zwierząt: {0}.</AXG_Mind_OnAnimals>
+	<AXG_Mind_TrainChance>szansa tresury {0}</AXG_Mind_TrainChance>
+	<AXG_Mind_TameChance>szansa oswojenia {0}</AXG_Mind_TameChance>
+	<AXG_Mind_LearnsNothing>nie uczy się niczego nowego</AXG_Mind_LearnsNothing>
+	<AXG_Mind_NeverForgets>nigdy nie zapomina tresury</AXG_Mind_NeverForgets>
+	<AXG_Mind_ForgetsSlower>zapomina tresurę {0}x wolniej</AXG_Mind_ForgetsSlower>
+	<AXG_Mind_ForgetsFaster>zapomina tresurę {0}x szybciej</AXG_Mind_ForgetsFaster>
+	<AXG_Mind_Trainability>tresowalność {0} poziom</AXG_Mind_Trainability>
+	<AXG_Mind_NoPen>nie wędruje, nie potrzebuje wybiegu</AXG_Mind_NoPen>
+	<AXG_Mind_NoRevenge>nigdy nie atakuje tego, kto je rani</AXG_Mind_NoRevenge>
+	<AXG_Mind_Revenge>szansa ataku na tego, kto je rani {0}</AXG_Mind_Revenge>
+	<AXG_Mind_CannotLearn>{0} nie może się nauczyć niczego nowego (gen).</AXG_Mind_CannotLearn>
+	<AXG_Mind_RevengeExplanation>Geny</AXG_Mind_RevengeExplanation>
+
+</LanguageData>

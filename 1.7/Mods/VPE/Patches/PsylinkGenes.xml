@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+	<!--
+		Loaded only with Vanilla Psycasts Expanded (LoadFolders.xml). Genes that give a psylink do it through a VEF
+		gene extension the automatic rules can't see; with VPE an animal can use that psylink, so allow them.
+	-->
+	<Operation Class="PatchOperationAddModExtension">
+		<success>Always</success>
+		<xpath>/Defs/GeneDef[defName="AG_InnatePsylink"]</xpath>
+		<value>
+			<li Class="AnimalXenogerms.AnimalGeneExtension">
+				<allowed>true</allowed>
+			</li>
+		</value>
+	</Operation>
+</Patch>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+	<AXG_GeneCompatible>Compatible with animals.</AXG_GeneCompatible>
+	<AXG_GeneIncompatible>Not compatible with animals: {0}.</AXG_GeneIncompatible>
+
+	<AXG_Reason_ExplicitlyDenied>excluded by a mod setting</AXG_Reason_ExplicitlyDenied>
+	<AXG_Reason_Appearance>it changes humanlike appearance</AXG_Reason_Appearance>
+	<AXG_Reason_Voice>it replaces the voice</AXG_Reason_Voice>
+	<AXG_Reason_Skills>it changes skills or passions</AXG_Reason_Skills>
+	<AXG_Reason_Traits>forces a trait that does more than change stats</AXG_Reason_Traits>
+	<AXG_Reason_Abilities>its ability needs a humanlike caster</AXG_Reason_Abilities>
+	<AXG_Reason_WorkTypes>it disables work types</AXG_Reason_WorkTypes>
+	<AXG_Reason_Needs>it adds or removes needs</AXG_Reason_Needs>
+	<AXG_Reason_Mind>it causes mental breaks or social events</AXG_Reason_Mind>
+	<AXG_Reason_Resource>it uses a resource such as hemogen</AXG_Reason_Resource>
+	<AXG_Reason_SpecialMechanics>it relies on special humanlike mechanics</AXG_Reason_SpecialMechanics>
+	<AXG_Reason_OtherModMechanics>uses another mod's mechanics that don't work on animals</AXG_Reason_OtherModMechanics>
+	<AXG_Reason_NoEffectOnAnimals>it has no effect on animals</AXG_Reason_NoEffectOnAnimals>
+
+	<AXG_GeneTraitsAsStats>On animals the forced trait acts through its stats.</AXG_GeneTraitsAsStats>
+	<AXG_GeneCoatColor>On animals it changes the coat color.</AXG_GeneCoatColor>
+	<AXG_StatsReport_GeneTraits>Traits from genes:</AXG_StatsReport_GeneTraits>
+
+	<AXG_AssemblerCompatible>Animal-compatible</AXG_AssemblerCompatible>
+	<AXG_AssemblerIncompatible>Not animal-compatible ({0})</AXG_AssemblerIncompatible>
+	<AXG_AssemblerCompatible_Tip>Every gene in this xenogerm is compatible with animals, so it can be implanted in animals as well as in people.</AXG_AssemblerCompatible_Tip>
+	<AXG_AssemblerIncompatible_Tip>This xenogerm can only be implanted in people. These genes are not compatible with animals:</AXG_AssemblerIncompatible_Tip>
+
+	<AXG_InspectCompatible>Animal-compatible</AXG_InspectCompatible>
+	<AXG_InspectIncompatible>Not animal-compatible ({0} genes)</AXG_InspectIncompatible>
+
+	<AXG_CannotImplantInAnimal>{PAWN_labelShort} can't receive this xenogerm: some of its genes are not compatible with animals.</AXG_CannotImplantInAnimal>
+
+	<AXG_Setting_ShowPaw>Show a paw on animal-compatible genes</AXG_Setting_ShowPaw>
+	<AXG_Setting_ShowPaw_Desc>Draws a small paw in the corner of every animal-compatible gene in gene views, the gene assembler and the gene bank.</AXG_Setting_ShowPaw_Desc>
+	<AXG_Setting_RepaintCoats>Repaint animal coats</AXG_Setting_RepaintCoats>
+	<AXG_Setting_RepaintCoats_Desc>A hair color gene repaints the animal's texture in its color while keeping the shading, so a dark animal can turn pale. When off, the color is only multiplied over the texture (as vanilla does), which can darken a coat but not lighten it. Applies once the animal's graphics refresh.</AXG_Setting_RepaintCoats_Desc>
+	<AXG_Setting_PsyfocusHeader>Psyfocus of psylinked animals (Vanilla Psycasts Expanded)</AXG_Setting_PsyfocusHeader>
+	<AXG_Setting_PsyfocusHeader_Desc>Animals can't meditate, so a psylinked animal regains psyfocus on its own: slowly all the time and faster while asleep. The values are fractions of the animal's meditation rate (the meditation psyfocus gain stat, which psychic genes raise). The normal psyfocus fall still applies.</AXG_Setting_PsyfocusHeader_Desc>
+	<AXG_Setting_PsyfocusAsleep>Asleep: {0} of meditation rate</AXG_Setting_PsyfocusAsleep>
+	<AXG_Setting_PsyfocusAwake>Awake: {0} of meditation rate</AXG_Setting_PsyfocusAwake>
+	<AXG_PsycastNotForAnimals>Animals can't use this psycast.</AXG_PsycastNotForAnimals>
+	<AXG_EjectPilot>Eject pilot</AXG_EjectPilot>
+	<AXG_EjectPilot_Desc>Let the pilot or operator out of this animal.</AXG_EjectPilot_Desc>
+	<AXG_GenePilotDraftable>With a pilot inside, the animal can be drafted.</AXG_GenePilotDraftable>
+	<AXG_EggParentGenes>Parents' genes: {0}</AXG_EggParentGenes>
+	<AXG_GeneAbilities>Animals can use this ability: on their own in a fight, or on command while drafted (if something else makes them draftable).</AXG_GeneAbilities>
+	<AXG_AbilityTooHungry>{PAWN_labelShort} is too hungry: an animal pays the hemogen cost from its food.</AXG_AbilityTooHungry>
+	<AXG_GeneButcherProducts>Butchering yields {0} instead of the animal's own.</AXG_GeneButcherProducts>
+	<AXG_Setting_SizeVisual>Sprite size of animals with size genes: body +15% → sprite +{0}, body +50% → sprite +{1}</AXG_Setting_SizeVisual>
+	<AXG_Setting_SizeVisual_Desc>Big and Small and VEF draw a resized animal realistically: the sprite grows about as the cube root of body size, so Large (+15%) makes it only about 5% bigger. This adds the rest for animals with genes. Far left: as those mods do; far right: the sprite grows as much as the body.</AXG_Setting_SizeVisual_Desc>
+	<AXG_GeneAgeScaled>On animals, age counts in proportion to the species' life expectancy.</AXG_GeneAgeScaled>
+	<AXG_NaturalGene>Natural gene of the species ({0}): it works like any gene, and the species' base is lowered by exactly what it gives, so the animal's stats are the same as without it. Here it costs no metabolism.</AXG_NaturalGene>
+	<AXG_Setting_NaturalGenes>Animals are born with their species' natural genes</AXG_Setting_NaturalGenes>
+	<AXG_Setting_NaturalGenes_Desc>Every animal carries the genes that describe its species, as germline genes: birds have the egg laying gene (with a mod that adds one), arctic animals cold tolerance, fast animals fast runner, and so on. The genes are active, and the species' base is corrected by exactly what they give, so an animal's stats stay the same as without them; they also cost the species no metabolism. They pass on to the young. Animals from older saves get theirs when they are next on a map. Turning this off stops giving the genes; animals that already have them keep them.</AXG_Setting_NaturalGenes_Desc>
+	<AXG_GeneNaturalSomewhere>Some animals have it by nature.</AXG_GeneNaturalSomewhere>
+	<AXG_AnimalEggLabel>{0} egg (fert.)</AXG_AnimalEggLabel>
+	<AXG_LaidEggs>{0} laid: {1}.</AXG_LaidEggs>
+	<AXG_GeneLaysEggs>An animal that bears live young lays eggs of its own species instead.</AXG_GeneLaysEggs>
+	<AXG_GeneLitter>On an animal it multiplies the mother's litter, or her clutch of fertilized eggs: x{0} on average.</AXG_GeneLitter>
+	<AXG_Mind_OnAnimals>On animals: {0}.</AXG_Mind_OnAnimals>
+	<AXG_Mind_TrainChance>training chance {0}</AXG_Mind_TrainChance>
+	<AXG_Mind_TameChance>taming chance {0}</AXG_Mind_TameChance>
+	<AXG_Mind_LearnsNothing>learns nothing new</AXG_Mind_LearnsNothing>
+	<AXG_Mind_NeverForgets>never forgets its training</AXG_Mind_NeverForgets>
+	<AXG_Mind_ForgetsSlower>forgets its training {0}x slower</AXG_Mind_ForgetsSlower>
+	<AXG_Mind_ForgetsFaster>forgets its training {0}x faster</AXG_Mind_ForgetsFaster>
+	<AXG_Mind_Trainability>trainability {0} level</AXG_Mind_Trainability>
+	<AXG_Mind_NoPen>doesn't roam, needs no pen</AXG_Mind_NoPen>
+	<AXG_Mind_NoRevenge>never turns on whoever hurts it</AXG_Mind_NoRevenge>
+	<AXG_Mind_Revenge>chance to turn on whoever hurts it {0}</AXG_Mind_Revenge>
+	<AXG_Mind_CannotLearn>{0} can't learn anything new (gene).</AXG_Mind_CannotLearn>
+	<AXG_Mind_RevengeExplanation>Genes</AXG_Mind_RevengeExplanation>
+
+</LanguageData>

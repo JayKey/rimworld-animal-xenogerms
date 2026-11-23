@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!--
+		Coat colors that animals have in vanilla and no hair color gene matched. They are ordinary hair color genes:
+		on a person they color the hair, on an animal the coat. People are never generated with them
+		(selectionWeight 0). The colors are the average colors of the vanilla textures they stand for.
+	-->
+
+	<GeneDef ParentName="GeneHairColorBase">
+		<defName>AXG_Hair_SteelGray</defName>
+		<label>steel-gray hair</label>
+		<hairColorOverride>(120, 122, 128)</hairColorOverride>
+		<selectionWeight>0</selectionWeight>
+		<displayOrderInCategory>15</displayOrderInCategory>
+		<randomBrightnessFactor>0.06</randomBrightnessFactor>
+	</GeneDef>
+
+	<GeneDef ParentName="GeneHairColorBase">
+		<defName>AXG_Hair_Cream</defName>
+		<label>cream hair</label>
+		<hairColorOverride>(165, 156, 140)</hairColorOverride>
+		<selectionWeight>0</selectionWeight>
+		<displayOrderInCategory>55</displayOrderInCategory>
+		<randomBrightnessFactor>0.06</randomBrightnessFactor>
+	</GeneDef>
+
+	<GeneDef ParentName="GeneHairColorBase">
+		<defName>AXG_Hair_Dun</defName>
+		<label>dun hair</label>
+		<hairColorOverride>(134, 119, 99)</hairColorOverride>
+		<selectionWeight>0</selectionWeight>
+		<displayOrderInCategory>65</displayOrderInCategory>
+		<randomBrightnessFactor>0.06</randomBrightnessFactor>
+	</GeneDef>
+
+	<GeneDef ParentName="GeneHairColorBase">
+		<defName>AXG_Hair_Tawny</defName>
+		<label>tawny hair</label>
+		<hairColorOverride>(125, 99, 75)</hairColorOverride>
+		<selectionWeight>0</selectionWeight>
+		<displayOrderInCategory>72</displayOrderInCategory>
+		<randomBrightnessFactor>0.06</randomBrightnessFactor>
+	</GeneDef>
+
+	<!-- Muffalo blues: the vanilla coat and a darker and a lighter shade of it. -->
+	<GeneDef ParentName="GeneHairColorBase">
+		<defName>AXG_Hair_SlateBlue</defName>
+		<label>slate-blue hair</label>
+		<hairColorOverride>(122, 136, 140)</hairColorOverride>
+		<selectionWeight>0</selectionWeight>
+		<displayOrderInCategory>142</displayOrderInCategory>
+		<randomBrightnessFactor>0.06</randomBrightnessFactor>
+	</GeneDef>
+
+	<GeneDef ParentName="GeneHairColorBase">
+		<defName>AXG_Hair_StormBlue</defName>
+		<label>storm-blue hair</label>
+		<hairColorOverride>(82, 102, 120)</hairColorOverride>
+		<selectionWeight>0</selectionWeight>
+		<displayOrderInCategory>143</displayOrderInCategory>
+		<randomBrightnessFactor>0.06</randomBrightnessFactor>
+	</GeneDef>
+
+	<GeneDef ParentName="GeneHairColorBase">
+		<defName>AXG_Hair_MistBlue</defName>
+		<label>mist-blue hair</label>
+		<hairColorOverride>(184, 197, 203)</hairColorOverride>
+		<selectionWeight>0</selectionWeight>
+		<displayOrderInCategory>144</displayOrderInCategory>
+		<randomBrightnessFactor>0.06</randomBrightnessFactor>
+	</GeneDef>
+
+</Defs>

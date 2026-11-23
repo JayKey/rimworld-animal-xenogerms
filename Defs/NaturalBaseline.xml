@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<!--
+		The hidden hediff that keeps an animal with its natural genes as strong as its species is without this mod
+		(Source/AnimalXenogerms/NaturalBaseline.cs). Its stage is built in code per animal: the exact opposite of what
+		the natural genes it carries give. It never shows in the health tab; its label appears in stat explanations
+		next to the genes it balances.
+	-->
+	<HediffDef>
+		<defName>AXG_NaturalBaseline</defName>
+		<label>base correction for natural genes</label>
+		<description>The stats of this species already include what its natural genes describe. So that the genes don't count twice, the base is lowered by exactly what they give: with its natural genes the animal is as strong as its species normally is.</description>
+		<hediffClass>AnimalXenogerms.Hediff_NaturalBaseline</hediffClass>
+		<isBad>false</isBad>
+		<everCurableByItem>false</everCurableByItem>
+		<scenarioCanAdd>false</scenarioCanAdd>
+		<initialSeverity>1</initialSeverity>
+		<maxSeverity>1</maxSeverity>
+	</HediffDef>
+
+</Defs>

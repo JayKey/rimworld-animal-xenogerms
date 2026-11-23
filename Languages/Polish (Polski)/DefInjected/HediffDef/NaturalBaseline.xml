@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+
+	<AXG_NaturalBaseline.label>korekta bazy o geny naturalne</AXG_NaturalBaseline.label>
+	<AXG_NaturalBaseline.description>Statystyki tego gatunku zawierają już to, co opisują jego geny naturalne. Żeby geny nie liczyły się podwójnie, baza jest obniżona dokładnie o to, co dają: z genami naturalnymi zwierzę jest tak silne, jak normalnie jego gatunek.</AXG_NaturalBaseline.description>
+
+</LanguageData>
