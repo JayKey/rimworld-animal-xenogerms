@@ -1,0 +1,39 @@
+[h1]Animal Xenogerms[/h1]
+
+Animals get the same gene system as people. Implant xenogerms in your animals, breed them for the genes you want, and find out what a muffalo with fire spew does to a raid.
+
+No animal-only gene list: the mod reads every gene in your game, including genes from other mods, and allows the ones that make sense on an animal body.
+
+[h2]What it does[/h2]
+[list]
+[*][b]Xenogerms for animals.[/b] The usual implant surgery works on animals. A paw marks every animal-compatible gene, and the gene assembler tells you whether the xenogerm you are building can go into an animal and which genes are in the way.
+[*][b]Natural genes.[/b] Every animal is born with the genes of its species: cold tolerance for arctic animals, fast runner for fast ones, egg laying for birds, insect genes for insectoids. The animal's stats stay exactly as they are without the mod, and any natural gene can be implanted in another animal.
+[*][b]Inheritance.[/b] A gene both parents carry always passes on, a germline gene of one parent half the time, a xenogerm gene of one parent never. The same rule applies to people. Eggs remember both parents.
+[*][b]Coats and wool.[/b] Hair color genes recolor the animal and its wool. Horses, guinea pigs and muffalo have natural coats, and their young inherit them.
+[*][b]Training and temper.[/b] Learning genes change the training chance and how fast training fades; some raise or lower trainability. Dead calm animals need no pen and never turn on attackers; aggressive ones are harder to tame.
+[*][b]Gene abilities.[/b] Fire spew, acid spray, piercing spine and similar abilities work on animals, and animals use them when they fight.
+[*][b]Gene ages.[/b] Ageless and other age-based genes follow the species' life span instead of human years.
+[/list]
+
+[h2]With other mods[/h2]
+The mod works on its own. When these are active it uses their genes and mechanics:
+[list]
+[*][b]Big and Small:[/b] size genes, pilots inside animals, chocolate and jelly production, litter genes that multiply an animal's litter.
+[*][b]Alpha Genes, Vanilla Races Expanded - Saurid:[/b] egg laying. A mammal with the gene lays eggs that hatch into its own species.
+[*][b]Vanilla Races Expanded - Insector, Vanilla Factions Expanded - Insectoids 2:[/b] insect genes as natural genes of insectoids.
+[*][b]Vanilla Psycasts Expanded:[/b] psylinked animals cast psycasts.
+[*][b]Vanilla Expanded Framework:[/b] animals with a pilot inside can be drafted; flesh, leather and blood genes.
+[*][b]Vanilla Races Expanded - Pigskin, Goji's Misc Genes, Lions and Tigers, Vanilla Quests Expanded - Ancients[/b] and others: more natural, learning and temper genes.
+[/list]
+
+[h2]Requirements and compatibility[/h2]
+[list]
+[*]RimWorld 1.7, Biotech, Harmony.
+[*]Can be added to an existing save: animals get their genes when they are next on a map. Removing the mod from a save is not supported.
+[*]Not compatible with Better Gene Inheritance: both mods replace the gene draw at conception.
+[/list]
+
+[h2]Links[/h2]
+Source code, full documentation and issue tracker: https://github.com/JayKey/rimworld-animal-xenogerms
+
+Languages: English, Polish. License: MIT.

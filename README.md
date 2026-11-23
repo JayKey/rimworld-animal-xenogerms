@@ -276,6 +276,14 @@ the coat colors were chosen from.
 in `Source/AnimalXenogerms.VPE` it also writes `1.7/Mods/VPE/Assemblies/AnimalXenogerms.VPE.dll` (needs VPE and VEF
 from the Steam workshop folder).
 
+## Release
+
+The game uploads the whole mod folder to the Workshop, so releases go out from a clean copy. `tools/release.sh build`
+compiles and copies only what the game needs into `../animal-xenogerms-release`; `use-release` and `use-dev` switch
+the game's `Mods/AnimalXenogerms` link between that copy and this repository; `save-id` copies
+`About/PublishedFileId.txt`, written by the first upload, back here. The Workshop page text is in
+`docs/workshop-description.txt`.
+
 ## Planned
 
 - Fertility genes on animals (Fertile, fertility stat with a human-equivalent age).

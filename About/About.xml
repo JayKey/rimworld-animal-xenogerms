@@ -3,6 +3,8 @@
 	<name>Animal Xenogerms</name>
 	<author>JK</author>
 	<packageId>jk.animalxenogerms</packageId>
+	<modVersion>1.0.0</modVersion>
+	<url>https://github.com/JayKey/rimworld-animal-xenogerms</url>
 	<supportedVersions>
 		<li>1.7</li>
 	</supportedVersions>
@@ -17,6 +19,10 @@
 			<displayName>Biotech</displayName>
 		</li>
 	</modDependencies>
+	<!-- Both mods replace how people inherit genes at conception. -->
+	<incompatibleWith>
+		<li>RedMattis.BetterGeneInheritance</li>
+	</incompatibleWith>
 	<loadAfter>
 		<li>brrainz.harmony</li>
 		<li>Ludeon.RimWorld.Biotech</li>
@@ -25,9 +31,16 @@
 		<li>sarg.alphagenes</li>
 		<li>RedMattis.BigSmall.Core</li>
 	</loadAfter>
-	<description>Lets animals carry the same genes as people. Xenogerms can be implanted in animals with the usual surgery, as long as every gene in them is compatible with animals.
+	<description>Animals get the same gene system as people.
 
-Compatible genes are marked with a paw in every gene view, the gene assembler shows whether the xenogerm being assembled is animal-compatible, and xenogerms and genepacks say so in their inspect text.
+- Implant xenogerms in animals with the usual surgery. A paw marks every gene that works on animals, and the gene assembler says whether the xenogerm you are building can go into an animal.
+- Every animal is born with the genes of its species (cold tolerance, fast runner, egg laying, insect genes...). Its stats stay exactly as without the mod.
+- Genes are inherited: a gene both parents carry always passes on, a germline gene of one parent half the time. The same rule applies to people.
+- Hair color genes recolor the coat and the wool. Horses, guinea pigs and muffalo have natural coats that their young inherit.
+- Learning and temper genes change training, taming, how fast training fades, trainability, whether the animal needs a pen and whether it turns on attackers.
+- With other gene mods: egg laying for mammals, bigger litters, pilots inside animals, psycasts, gene abilities such as fire spew.
 
-Only genes that work on an animal body are compatible: stat, health, temperature, immunity, metabolism and similar genes. Appearance, skill, trait, ability and need genes are not.</description>
+Works without other mods; uses the genes of Big and Small, Alpha Genes, Vanilla Races Expanded and others when they are active. Can be added to an existing save.
+
+Source, full documentation and issue tracker: https://github.com/JayKey/rimworld-animal-xenogerms</description>
 </ModMetaData>
