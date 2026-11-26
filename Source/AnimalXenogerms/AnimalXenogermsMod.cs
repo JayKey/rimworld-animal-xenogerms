@@ -73,6 +73,9 @@ namespace AnimalXenogerms
     {
         public static readonly Texture2D PawIcon = ContentFinder<Texture2D>.Get("UI/AnimalXenogerms/AnimalCompatible");
 
+        /// <summary>Milliseconds this mod added to the game's loading (shown in the log and in the debug output).</summary>
+        public static long StartupMs { get; private set; }
+
         static AnimalXenogermsStartup()
         {
             if (!ModsConfig.BiotechActive)
@@ -80,6 +83,7 @@ namespace AnimalXenogerms
                 Log.Warning("[Animal Xenogerms] Biotech is not active; the mod does nothing.");
                 return;
             }
+            System.Diagnostics.Stopwatch watch = System.Diagnostics.Stopwatch.StartNew();
             Harmony harmony = new Harmony("jk.animalxenogerms");
             harmony.PatchAll(typeof(AnimalXenogermsStartup).Assembly);
             Patches.GeneAgeReaders.Apply(harmony);
@@ -96,11 +100,19 @@ namespace AnimalXenogerms
                 Log.Warning("[Animal Xenogerms] Better Gene Inheritance is active. Both mods replace how people inherit genes; "
                     + "for people its rules may win. Animals use this mod's rules either way.");
             }
-            // After every mod's startup code, so stats other mods change at startup are final.
-            LongEventHandler.ExecuteWhenFinished(() => Log.Message("[Animal Xenogerms] Natural genes: "
-                + NaturalGenes.Summary(GenCommandLine.CommandLineArgPassed("axgnaturalgenes"))));
             int count = AddImplantRecipeToAnimals();
             Log.Message($"[Animal Xenogerms] Xenogerm implanting enabled for {count} animal races.");
+            long setupMs = watch.ElapsedMilliseconds;
+            // After every mod's startup code, so stats other mods change at startup are final.
+            LongEventHandler.ExecuteWhenFinished(() =>
+            {
+                watch.Restart();
+                Log.Message("[Animal Xenogerms] Natural genes: " + NaturalGenes.Summary(GenCommandLine.CommandLineArgPassed("axgnaturalgenes")));
+                // What the mod adds to the game's loading time; with many gene mods this is the number to watch.
+                StartupMs = setupMs + watch.ElapsedMilliseconds;
+                Log.Message($"[Animal Xenogerms] Startup took {StartupMs} ms "
+                    + $"(patches and setup {setupMs} ms, natural genes of all species {watch.ElapsedMilliseconds} ms).");
+            });
         }
 
         /// <summary>

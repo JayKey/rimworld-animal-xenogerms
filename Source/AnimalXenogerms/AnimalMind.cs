@@ -66,23 +66,37 @@ namespace AnimalXenogerms
 
     public static class AnimalMind
     {
-        private static Dictionary<GeneDef, AnimalMindGeneDef> byGene;
+        // Indexed by GeneDef.index: the lookup runs for every gene of every animal about once a tick (roaming).
+        private static AnimalMindGeneDef[] byGeneIndex;
 
-        public static AnimalMindGeneDef For(GeneDef gene)
+        private static AnimalMindGeneDef[] Table
         {
-            if (byGene == null)
+            get
             {
-                byGene = new Dictionary<GeneDef, AnimalMindGeneDef>();
-                foreach (AnimalMindGeneDef def in DefDatabase<AnimalMindGeneDef>.AllDefsListForReading)
+                // Rebuilt if another mod added or removed genes after the first use, which renumbers them.
+                if (byGeneIndex == null || byGeneIndex.Length != DefDatabase<GeneDef>.DefCount)
                 {
-                    if (def.gene != null)
+                    AnimalMindGeneDef[] table = new AnimalMindGeneDef[DefDatabase<GeneDef>.DefCount];
+                    foreach (AnimalMindGeneDef def in DefDatabase<AnimalMindGeneDef>.AllDefsListForReading)
                     {
-                        byGene[def.gene] = def;
+                        if (def.gene != null && def.gene.index < table.Length)
+                        {
+                            table[def.gene.index] = def;
+                        }
                     }
+                    byGeneIndex = table;
                 }
+                return byGeneIndex;
             }
-            return gene != null && byGene.TryGetValue(gene, out AnimalMindGeneDef result) ? result : null;
         }
+
+        private static AnimalMindGeneDef Lookup(AnimalMindGeneDef[] table, GeneDef gene)
+        {
+            int index = gene.index;
+            return index < table.Length ? table[index] : null;
+        }
+
+        public static AnimalMindGeneDef For(GeneDef gene) => gene == null ? null : Lookup(Table, gene);
 
         public static MindEffects Of(Pawn pawn)
         {
@@ -91,15 +105,12 @@ namespace AnimalXenogerms
             {
                 return effects;
             }
+            AnimalMindGeneDef[] table = Table;
             List<Gene> genes = pawn.genes.GenesListForReading;
             for (int i = 0; i < genes.Count; i++)
             {
-                if (!genes[i].Active)
-                {
-                    continue;
-                }
-                AnimalMindGeneDef def = For(genes[i].def);
-                if (def == null)
+                AnimalMindGeneDef def = Lookup(table, genes[i].def);
+                if (def == null || !genes[i].Active)
                 {
                     continue;
                 }
@@ -113,6 +124,26 @@ namespace AnimalXenogerms
                 effects.revengeChance *= def.revengeChance;
             }
             return effects;
+        }
+
+        /// <summary>Whether an active gene lets the animal live without a pen. Asked about once a tick per animal.</summary>
+        public static bool NoPen(Pawn pawn)
+        {
+            if (pawn.genes == null || pawn.RaceProps.Humanlike)
+            {
+                return false;
+            }
+            AnimalMindGeneDef[] table = Table;
+            List<Gene> genes = pawn.genes.GenesListForReading;
+            for (int i = 0; i < genes.Count; i++)
+            {
+                AnimalMindGeneDef def = Lookup(table, genes[i].def);
+                if (def != null && def.noPen && genes[i].Active)
+                {
+                    return true;
+                }
+            }
+            return false;
         }
 
         /// <summary>One line for the gene's tooltip: what it does on an animal.</summary>

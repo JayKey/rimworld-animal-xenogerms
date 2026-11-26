@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+	<name>Animal Xenogerms benchmark (test tool)</name>
+	<author>JK</author>
+	<packageId>jk.animalxenogerms.bench</packageId>
+	<supportedVersions>
+		<li>1.7</li>
+	</supportedVersions>
+	<loadAfter>
+		<li>jk.animalxenogerms</li>
+	</loadAfter>
+	<description>Test tool, not for playing. Runs only when the game is started with -axg_bench: fills the quicktest map with animals, times ticks and single calls, writes the numbers to a file and quits. It does not depend on Animal Xenogerms, so the same run can be made with and without it. See tools/bench/run.sh.</description>
+</ModMetaData>

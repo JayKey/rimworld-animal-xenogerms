@@ -17,7 +17,8 @@ Ten plik opisuje, co mod robi z punktu widzenia gracza. Opis techniczny (pliki, 
 6. [Umaszczenia](#6-umaszczenia)
 7. [Ustawienia moda](#7-ustawienia-moda)
 8. [Narzędzia dla ciekawych](#8-narzędzia-dla-ciekawych)
-9. [Ograniczenia i plany](#9-ograniczenia-i-plany)
+9. [Wydajność](#9-wydajność)
+10. [Ograniczenia i plany](#10-ograniczenia-i-plany)
 
 ---
 
@@ -328,6 +329,8 @@ W trybie deweloperskim: Debug actions → Outputs → Animal Xenogerms.
 
 - **AnimalGeneCompatibility:** każdy załadowany gen z werdyktem i powodem.
 - **NaturalGenesBySpecies:** każdy gatunek z jego genami naturalnymi i regułą, z której pochodzą.
+- **Performance:** wypisuje do logu, ile mod kosztował w tej sesji: czas startu, liczbę zwierząt z genami na mapach
+  oraz liczbę i czas wygenerowanych przemalowanych sierści.
 
 Parametry uruchomienia gry:
 
@@ -347,7 +350,42 @@ Reguły i wartości są w plikach XML w folderze `Defs`, więc da się je zmieni
 
 ---
 
-## 9. Ograniczenia i plany
+## 9. Wydajność
+
+Pomiar z 24.11.2026 (RimWorld 1.7.5014, wszystkie DLC, procesor i9-13900K): ten sam zapis gry ze stadem 660 zwierząt
+wczytany bez moda i z modem, po trzy przebiegi.
+
+| | bez moda | z modem |
+|---|---|---|
+| Jeden tick, 660 zwierząt | 0,61 ms | 0,67 ms |
+| Jeden tick, 150 zwierząt | 0,19 ms | 0,20 ms (różnica w granicach rozrzutu) |
+| Jeden tick, bez zwierząt | 0,07 ms | 0,07 ms |
+| Pamięć na zwierzę | 8,5 KB | 9,3 KB |
+| Start gry | | +175 ms |
+
+- Koszt to około 0,09 µs na zwierzę na tick. Bez zwierząt mod nie kosztuje nic.
+- Na trzeciej prędkości gra potrzebuje ticku krótszego niż 2,8 ms. 660 zwierząt zabiera z tego około 2%, a kolonia ze
+  100 zwierzętami około 0,3%.
+- Z dużymi modami genowymi (Vanilla Expanded Framework, Big and Small, Alpha Genes, VRE Saurid) zwierzęta mają więcej
+  genów naturalnych, a różnica w ticku nadal mieści się w szumie pomiaru.
+- Przemalowana sierść jest generowana przy pierwszym pojawieniu się gatunku w danym odcieniu. Tego kroku nie dało się
+  zmierzyć poza prawdziwą kartą graficzną; liczby z własnej gry pokazuje wyjście **Performance** z sekcji 8.
+
+Sprawdzenie Dubs Performance Analyzerem z 26.11.2026 (normalna gra na karcie graficznej RTX 3090, zapis z 660
+zwierzętami na trzeciej prędkości, bez moda i z modem):
+
+| Widok Analyzera | bez moda | z modem |
+|---|---|---|
+| Tick gry (Tick → Single Tick) | 0,75 ms | 0,80 ms |
+| Prędkość | 360 z 360 TPS, 60 FPS | 360 z 360 TPS, 60 FPS |
+| Harmony Patches (wszystkie 11 patchy moda) | | 0,18 ms na klatkę (1,1% klatki), 0,01-0,05 µs na wywołanie |
+
+Pomiar można powtórzyć skryptem `tools/bench/run.sh` z repozytorium (opis w README, sekcja Performance; zrzuty z
+Analyzera: `BENCH_DUBS=1 BENCH_REAL_DISPLAY=:1`).
+
+---
+
+## 10. Ograniczenia i plany
 
 **Znane ograniczenia**
 

@@ -19,6 +19,39 @@ namespace AnimalXenogerms
                 new TableDataGetter<ThingDef>("natural genes (rule)", d => NaturalGenes.Describe(d)));
         }
 
+        /// <summary>
+        /// Dev mode → Debug actions → Outputs → Animal Xenogerms: what the mod has cost in this session, for
+        /// performance reports. The per-tick cost itself is measured with tools/bench (see README, Performance).
+        /// </summary>
+        [DebugOutput("Animal Xenogerms", false)]
+        public static void Performance()
+        {
+            int animals = 0;
+            int genes = 0;
+            int corrected = 0;
+            foreach (Map map in Find.Maps)
+            {
+                foreach (Pawn pawn in map.mapPawns.AllPawnsSpawned)
+                {
+                    if (AnimalGenes.IsAnimalWithGenes(pawn))
+                    {
+                        animals++;
+                        genes += pawn.genes.GenesListForReading.Count;
+                        if (NaturalBaseline.Def != null && pawn.health.hediffSet.HasHediff(NaturalBaseline.Def))
+                        {
+                            corrected++;
+                        }
+                    }
+                }
+            }
+            Log.Message("[Animal Xenogerms] Performance in this session:\n"
+                + $"  startup: {AnimalXenogermsStartup.StartupMs} ms\n"
+                + $"  animals with a gene tracker on the maps: {animals}, carrying {genes} genes, {corrected} with a base correction\n"
+                + $"  repainted coats: {CoatRecolor.Generated} generated in {CoatRecolor.GeneratedMs:0} ms, slowest {CoatRecolor.SlowestMs:0.0} ms "
+                + $"(reading textures {CoatRecolor.ReadMs:0} ms, painting {CoatRecolor.PaintMs:0} ms, upload {CoatRecolor.UploadMs:0} ms)\n"
+                + $"  textures kept in memory for repainting: {CoatRecolor.SourceCount} ({CoatRecolor.SourceBytes / 1024} KB)");
+        }
+
         /// <summary>Dev mode → Debug actions → Outputs → Animal Xenogerms: verdict for every loaded gene.</summary>
         [DebugOutput("Animal Xenogerms", false)]
         public static void AnimalGeneCompatibility()

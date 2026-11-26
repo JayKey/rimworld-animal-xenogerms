@@ -22,7 +22,40 @@ namespace AnimalXenogerms
 
         private static readonly Dictionary<(Graphic, Color32), Graphic> graphics = new Dictionary<(Graphic, Color32), Graphic>();
         private static readonly Dictionary<(Texture, Color32), Texture2D> textures = new Dictionary<(Texture, Color32), Texture2D>();
+        // Reading a texture back from the graphics card is by far the slowest step (it stalls the frame), so each
+        // source texture is read once and every further color of that species only repaints the kept pixels.
+        private static readonly Dictionary<Texture, (Color32[] pixels, float mean)> sources = new Dictionary<Texture, (Color32[], float)>();
         private static bool failed;
+
+        /// <summary>How many coats were generated this session and how long that took (each one is a short pause).</summary>
+        public static int Generated { get; private set; }
+        public static double GeneratedMs { get; private set; }
+        public static double SlowestMs { get; private set; }
+        public static double ReadMs { get; private set; }
+        public static double PaintMs { get; private set; }
+        public static double UploadMs { get; private set; }
+        public static long Pixels { get; private set; }
+        public static int SourceCount => sources.Count;
+        public static long SourceBytes
+        {
+            get
+            {
+                long bytes = 0;
+                foreach ((Color32[] pixels, float mean) source in sources.Values)
+                {
+                    bytes += source.pixels.Length * 4L;
+                }
+                return bytes;
+            }
+        }
+
+        private static double Since(ref long mark)
+        {
+            long now = System.Diagnostics.Stopwatch.GetTimestamp();
+            double ms = (now - mark) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+            mark = now;
+            return ms;
+        }
 
         /// <summary>
         /// The source graphic repainted in <paramref name="coat"/>, or null when it can't be done here.
@@ -43,8 +76,13 @@ namespace AnimalXenogerms
             }
             try
             {
+                long start = System.Diagnostics.Stopwatch.GetTimestamp();
                 Graphic_Multi result = Copy(multi, key, tint);
                 graphics[(source, key)] = result;
+                double ms = (System.Diagnostics.Stopwatch.GetTimestamp() - start) * 1000.0 / System.Diagnostics.Stopwatch.Frequency;
+                Generated++;
+                GeneratedMs += ms;
+                SlowestMs = Math.Max(SlowestMs, ms);
                 return result;
             }
             catch (Exception e)
@@ -98,33 +136,42 @@ namespace AnimalXenogerms
             {
                 return cached;
             }
-            Color32[] pixels = ReadPixels(source);
-            Color target = coat;
-
-            // Average brightness of the opaque part, so the body's typical shade maps to the coat color.
-            double sum = 0;
-            int count = 0;
-            for (int i = 0; i < pixels.Length; i++)
+            long mark = System.Diagnostics.Stopwatch.GetTimestamp();
+            if (!sources.TryGetValue(source, out (Color32[] pixels, float mean) read))
             {
-                if (pixels[i].a > 127)
+                Color32[] original = ReadPixels(source);
+                // Average brightness of the opaque part, so the body's typical shade maps to the coat color.
+                double sum = 0;
+                int count = 0;
+                for (int i = 0; i < original.Length; i++)
                 {
-                    sum += Luminance(pixels[i]);
-                    count++;
+                    if (original[i].a > 127)
+                    {
+                        sum += Luminance(original[i]);
+                        count++;
+                    }
                 }
+                read = (original, count > 0 ? Mathf.Max((float)(sum / count), 0.02f) : 0.5f);
+                sources[source] = read;
+                ReadMs += Since(ref mark);
             }
-            float mean = count > 0 ? Mathf.Max((float)(sum / count), 0.02f) : 0.5f;
-
+            Color target = coat;
+            float mean = read.mean;
+            Color32[] pixels = new Color32[read.pixels.Length];
+            Pixels += pixels.Length;
             for (int i = 0; i < pixels.Length; i++)
             {
-                Color32 p = pixels[i];
+                Color32 p = read.pixels[i];
                 if (p.a == 0)
                 {
+                    pixels[i] = p;
                     continue;
                 }
                 float k = Luminance(p) / mean;
                 pixels[i] = new Color32(Shade(target.r, k), Shade(target.g, k), Shade(target.b, k), p.a);
             }
 
+            PaintMs += Since(ref mark);
             Texture2D result = new Texture2D(source.width, source.height, TextureFormat.RGBA32, mipChain: true)
             {
                 name = source.name + "_AXGCoat",
@@ -133,6 +180,7 @@ namespace AnimalXenogerms
             };
             result.SetPixels32(pixels);
             result.Apply(updateMipmaps: true, makeNoLongerReadable: true);
+            UploadMs += Since(ref mark);
             textures[(source, coat)] = result;
             return result;
         }

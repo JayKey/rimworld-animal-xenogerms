@@ -36,8 +36,6 @@ namespace AnimalXenogerms.Patches
         /// <summary>Animals whose gene ages are mapped.</summary>
         public static bool MapsAge(Pawn pawn) => pawn != null && pawn.genes != null && !pawn.RaceProps.Humanlike && AnimalGenes.IsGeneticAnimal(pawn);
 
-        public static Pawn PawnOf(Pawn_AgeTracker tracker) => pawnRef(tracker);
-
         public static float HumanEquivalentAge(Pawn pawn)
         {
             float age = pawn.ageTracker.AgeBiologicalYearsFloat;
@@ -58,6 +56,32 @@ namespace AnimalXenogerms.Patches
             Pawn pawn = pawnRef(tracker);
             return MapsAge(pawn) ? (int)HumanEquivalentAge(pawn) : tracker.AgeBiologicalYears;
         }
+
+        /// <summary>
+        /// The age Gene.Active compares with the gene's minimum age. Gene.Active runs for every gene of every pawn,
+        /// people included, many times a tick, and most genes have no minimum age: then any age passes and none is
+        /// read at all.
+        /// </summary>
+        public static int GeneActiveAge(Pawn_AgeTracker tracker, Gene gene)
+        {
+            if (gene.def.minAgeActive <= 0f)
+            {
+                return 0;
+            }
+            Pawn pawn = gene.pawn;
+            return MapsAge(pawn) ? (int)HumanEquivalentAge(pawn) : tracker.AgeBiologicalYears;
+        }
+
+        /// <summary>The same for a float age, in case the game switches to it.</summary>
+        public static float GeneActiveAgeFloat(Pawn_AgeTracker tracker, Gene gene)
+        {
+            if (gene.def.minAgeActive <= 0f)
+            {
+                return 0f;
+            }
+            Pawn pawn = gene.pawn;
+            return MapsAge(pawn) ? HumanEquivalentAge(pawn) : tracker.AgeBiologicalYearsFloat;
+        }
     }
 
     /// <summary>
@@ -72,7 +96,8 @@ namespace AnimalXenogerms.Patches
 
         public static void Apply(Harmony harmony)
         {
-            Patch(harmony, AccessTools.PropertyGetter(typeof(Gene), nameof(Gene.Active)));
+            harmony.Patch(AccessTools.PropertyGetter(typeof(Gene), nameof(Gene.Active)),
+                transpiler: new HarmonyMethod(typeof(GeneAgeReaders), nameof(ActiveTranspiler)));
             PatchWithLambdas(harmony, "BigAndSmall.BSCache", "CalculateSize");
             PatchWithLambdas(harmony, "VEF.AestheticScaling.CachedPawnData", "RegenerateCache");
 
@@ -146,6 +171,31 @@ namespace AnimalXenogerms.Patches
             harmony.Patch(method, transpiler: new HarmonyMethod(typeof(GeneAgeReaders), nameof(Transpiler)));
         }
 
+        /// <summary>Gene.Active: the age read gets the gene itself as a second argument (AnimalAge.GeneActiveAge).</summary>
+        public static IEnumerable<CodeInstruction> ActiveTranspiler(IEnumerable<CodeInstruction> instructions)
+        {
+            bool found = false;
+            foreach (CodeInstruction instruction in instructions)
+            {
+                bool wholeYears = instruction.Calls(years);
+                if (wholeYears || instruction.Calls(yearsFloat))
+                {
+                    found = true;
+                    yield return new CodeInstruction(OpCodes.Ldarg_0).MoveLabelsFrom(instruction).MoveBlocksFrom(instruction);
+                    yield return new CodeInstruction(OpCodes.Call, AccessTools.Method(typeof(AnimalAge),
+                        wholeYears ? nameof(AnimalAge.GeneActiveAge) : nameof(AnimalAge.GeneActiveAgeFloat)));
+                }
+                else
+                {
+                    yield return instruction;
+                }
+            }
+            if (!found)
+            {
+                Log.Warning("[Animal Xenogerms] Gene.Active no longer reads the pawn's age; genes with a minimum age use raw age on animals.");
+            }
+        }
+
         public static IEnumerable<CodeInstruction> Transpiler(IEnumerable<CodeInstruction> instructions)
         {
             foreach (CodeInstruction instruction in instructions)
@@ -172,9 +222,9 @@ namespace AnimalXenogerms.Patches
     [HarmonyPatch(typeof(Pawn_AgeTracker), nameof(Pawn_AgeTracker.BiologicalTicksPerTick), MethodType.Getter)]
     public static class Pawn_AgeTracker_BiologicalTicksPerTick
     {
-        public static void Postfix(Pawn_AgeTracker __instance, ref float __result)
+        public static void Postfix(Pawn ___pawn, ref float __result)
         {
-            Pawn pawn = AnimalAge.PawnOf(__instance);
+            Pawn pawn = ___pawn;
             if (!AnimalAge.MapsAge(pawn))
             {
                 return;

@@ -26,6 +26,15 @@ The mod works on its own. When these are active it uses their genes and mechanic
 [*][b]Vanilla Races Expanded - Pigskin, Goji's Misc Genes, Lions and Tigers, Vanilla Quests Expanded - Ancients[/b] and others: more natural, learning and temper genes.
 [/list]
 
+[h2]Performance[/h2]
+Checked with Dubs Performance Analyzer on one save with 660 animals at speed 3 (RimWorld 1.7, all DLC), loaded without and with the mod:
+[list]
+[*]Game tick: 0.75 ms without the mod, 0.80 ms with it. The game ran at the full 360 TPS and 60 FPS both times.
+[*]All of the mod's Harmony patches together: 0.18 ms per frame, 0.01 to 0.05 µs per call.
+[*]About 0.08 µs per animal per tick, and nothing when there are no animals. A colony with 100 animals spends well under 1% of its tick on the mod.
+[/list]
+The Analyzer screenshots are in the gallery; the benchmark is in the repository (tools/bench).
+
 [h2]Requirements and compatibility[/h2]
 [list]
 [*]RimWorld 1.7, Biotech, Harmony.

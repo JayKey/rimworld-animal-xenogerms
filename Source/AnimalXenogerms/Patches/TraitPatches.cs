@@ -22,7 +22,7 @@ namespace AnimalXenogerms.Patches
             for (int i = 0; i < genes.Count; i++)
             {
                 Gene gene = genes[i];
-                if (!gene.Active || gene.def.forcedTraits == null)
+                if (gene.def.forcedTraits == null || !gene.Active)
                 {
                     continue;
                 }
@@ -48,7 +48,7 @@ namespace AnimalXenogerms.Patches
         {
             for (int j = 0; j < index; j++)
             {
-                if (genes[j].Active && genes[j].def.forcedTraits != null
+                if (genes[j].def.forcedTraits != null && genes[j].Active
                     && AnimalGeneTraits.ForcedTraitData(genes[j].def)?.Contains(data) == true)
                 {
                     return true;
@@ -76,7 +76,8 @@ namespace AnimalXenogerms.Patches
             float factor = 1f;
             for (int i = 0; i < genes.Count; i++)
             {
-                if (!genes[i].Active || genes[i].def.forcedTraits == null)
+                // Few genes force traits; that check first, so the others cost one field read.
+                if (genes[i].def.forcedTraits == null || !genes[i].Active)
                 {
                     continue;
                 }

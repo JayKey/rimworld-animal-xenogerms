@@ -176,7 +176,7 @@ namespace AnimalXenogerms.Patches
     {
         public static void Postfix(Pawn __instance, ref float? __result)
         {
-            if (__result.HasValue && __instance.genes != null && AnimalMind.Of(__instance).noPen)
+            if (__result.HasValue && AnimalMind.NoPen(__instance))
             {
                 __result = null;
             }

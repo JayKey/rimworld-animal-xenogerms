@@ -2,3 +2,6 @@ Source/**/bin/
 Source/**/obj/
 *.user
 .vs/
+tools/bench/Source/bin/
+tools/bench/Source/obj/
+tools/bench/1.7/

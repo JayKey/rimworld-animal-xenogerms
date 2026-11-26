@@ -270,6 +270,78 @@ shows the verdict for every loaded gene.
 are in the log with the prefix `[AXG selftest]`. It also logs the average color of every animal texture, which is what
 the coat colors were chosen from.
 
+## Performance
+
+Measured on 2026-11-24 with `tools/bench` (RimWorld 1.7.5014, all DLC, i9-13900K): one save with a herd of 660 farm and
+wild animals, loaded without the mod and with it, three runs each.
+
+| | without the mod | with the mod |
+|---|---|---|
+| One tick, 660 animals | 0.61 ms | 0.67 ms |
+| One tick, 150 animals | 0.19 ms | 0.20 ms (difference within the spread of single runs) |
+| One tick, no animals | 0.07 ms | 0.07 ms |
+| Memory per animal | 8.5 KB | 9.3 KB |
+| Generating one animal | 36 µs | 39 µs |
+| Game startup | | +175 ms |
+
+- The cost is about 0.09 µs per animal per tick and nothing when there are no animals. At speed 3 the game needs a
+  tick to fit in 2.8 ms, so 660 animals take about 2% of that and a colony with 100 animals about 0.3%.
+- It comes from what every animal now carries: the game ticks its gene tracker and its hidden base-correction hediff
+  every tick, and each stat calculation walks its genes. With 660 animals one tick has about 680 gene tracker ticks,
+  740 gene activity checks, 600 roaming checks and 66 stat calculations on animals. No memory is allocated per tick.
+- People pay for one thing: `Gene.Active` is patched (gene ages on animals) and takes 1.6 ns instead of 1.3 ns.
+- With Vanilla Expanded Framework, Big and Small, Alpha Genes and VRE Saurid loaded on both sides the animals carry
+  1.5 natural genes on average instead of 0.9, and the tick difference stays inside the noise (+0.03 ms median at 660
+  animals). Generating an animal there takes 158 µs instead of 78 µs, because those mods recalculate on every gene
+  added.
+- Not measured: drawing on a real graphics card (the benchmark runs on a software renderer). Preparing an animal for
+  drawing takes about 8% more CPU time. A repainted coat is generated the first time a species is seen in a shade;
+  the species' texture is read back from the graphics card once and kept, later shades only repaint it.
+
+### Dubs Performance Analyzer
+
+Checked on 2026-11-26 with Dubs Performance Analyzer 1.7.21 in a normal game on the graphics card (RTX 3090), the same
+kind of save with 660 animals running at speed 3, without and with the mod, 45 seconds per view:
+
+| Analyzer view | without the mod | with the mod |
+|---|---|---|
+| Game tick (Tick → Single Tick) | 0.75 ms per tick | 0.80 ms per tick |
+| Speed | 360 of 360 TPS, 60 FPS | 360 of 360 TPS, 60 FPS |
+| Harmony Patches (all of the mod's 11 patches) | | 0.18 ms per frame (1.1% of a frame), 0.01-0.05 µs per call |
+| Pawn Tick, Statistics | | within the run-to-run spread |
+
+That is 0.08 µs per animal per tick, in line with the benchmark above. The screenshots of these views and the
+Analyzer's rows are made by `BENCH_DUBS=1 BENCH_REAL_DISPLAY=:1 tools/bench/run.sh` (see below).
+
+In the game, Dev mode → Debug actions → Outputs → Animal Xenogerms → Performance logs this session's numbers: startup
+time, animals with genes on the maps, coats generated and how long that took. The startup time is also in the log
+(`[Animal Xenogerms] Startup took ...`).
+
+### Benchmark
+
+`tools/bench/run.sh [rounds]` needs `xvfb-run` and the lavapipe Vulkan driver, and the game must be closed. It builds
+the mod and a small test mod (`tools/bench/Source`), makes a save with the herd once, then loads that save without and
+with Animal Xenogerms in turn and prints the comparison (`compare.py`): milliseconds per tick for three herd sizes,
+nanoseconds per call for the game functions the mod patches, time and memory per generated animal. While it runs it
+points the game's `Mods/AnimalXenogerms` link at this repository and restores it afterwards, together with the
+player's log files. Useful settings (environment variables, all listed at the top of the script):
+
+- `BENCH_OUT=folder` keeps the save and results; with the same folder a later build is measured on the same save.
+- `BENCH_CPUS=0-15` pins the game to the fast cores of a hybrid CPU.
+- `BENCH_MODS="package.id ..."` adds mods to both sides.
+- `BENCH_ARGS="-axg_bench_count=2000"` counts calls per tick of the patched functions instead of timing.
+- `BENCH_PROFILE=40` records a CPU profile of each side with `dotnet-trace` (`profile.py` summarizes it). The samples
+  land on the runtime's safe points, so use it for the rough picture, not for small differences.
+- `BENCH_DUBS=1` lets the save run at speed 3 with Dubs Performance Analyzer (Workshop 2038874626) open and captures
+  its views on each side: a screenshot and the Analyzer's rows per view in `results/dubs`, summarized by `dubs.py`.
+  `BENCH_DUBS_ENTRIES` picks the views by their Analyzer translation keys, `BENCH_DUBS_SECONDS` the time per view.
+  The storyteller is off and hover effects are hidden during the run; these helper patches use the Analyzer's own
+  Harmony id, so they do not show up in its Harmony Patches view.
+- `BENCH_REAL_DISPLAY=:1` (with `BENCH_DUBS`) runs on the real screen and graphics card instead of off-screen, where the
+  software renderer makes FPS and TPS meaningless. Steam starts the game (`steam -applaunch`), because the NVIDIA
+  driver crashes in Vulkan init when it is started any other way; the test profiles get full screen on the monitor at
+  `BENCH_WINDOW_POS` (default `0,0`), no sound, no edge scrolling and "run in background".
+
 ## Build
 
 `dotnet build -c Release` in `Source/AnimalXenogerms` writes `1.7/Assemblies/AnimalXenogerms.dll`;
