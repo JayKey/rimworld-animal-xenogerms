@@ -186,7 +186,7 @@ Shipped palettes: horse (vanilla's seven looks), guinea pig (six looks), muffalo
 storm blue and a lighter mist blue). Seven hair color genes are new, for colors no existing gene matched; people
 are never generated with them. A coat of the species' own palette leaves the wool plain; a color from outside the
 palette (a xenogerm) repaints the base texture and colors the wool as before. A young that drew no coat gene takes
-the germline coat of one parent. `docs/coats-showcase.png` shows all of them in game.
+the germline coat of one parent. `docs/screenshots/coats.jpg` shows all of them in game.
 
 ### Mind genes: training, taming, pens, revenge
 
@@ -269,6 +269,10 @@ shows the verdict for every loaded gene.
 (stats with genes equal stats without), coats and births, then lines up the coats for a screenshot and quits. Results
 are in the log with the prefix `[AXG selftest]`. It also logs the average color of every animal texture, which is what
 the coat colors were chosen from.
+
+Adding `-axg_scene_coats`, `-axg_scene_recolor` or `-axg_scene_genes` skips the checks and sets up one clean scene for
+a screenshot instead (cleared ground, noon, paused; the first two without the interface). The pictures in
+`docs/screenshots` were taken this way.
 
 ## Performance
 

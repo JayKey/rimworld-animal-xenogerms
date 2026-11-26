@@ -102,7 +102,7 @@ może stać się jasne. Kolor zastępuje zabarwienie gatunku: biały gen daje bi
 Wełna strzyżona z takiego zwierzęcia ma kolor genu i przenosi go na ubrania oraz meble z tkaniny. Wełna
 w różnych kolorach nie łączy się w stosy. Naturalne umaszczenia gatunku (rozdział 6) wełny nie barwią.
 
-![Kolor genu na gatunkach z zabarwianą teksturą](docs/coat-tint-fix.png)
+![Geny koloru na muffalo i na gatunkach z zabarwianą teksturą](docs/screenshots/recolor.jpg)
 
 ### Zdolności
 
@@ -307,7 +307,7 @@ takich genów, ale aktywny jest jeden, jak u ludzi.
 Mod dodaje 7 genów koloru, których brakowało: steel-gray, cream, dun, tawny, slate-blue, storm-blue
 i mist-blue. To zwykłe geny koloru włosów, więc działają też u ludzi, ale ludzie się z nimi nie rodzą.
 
-![Umaszczenia w grze](docs/coats-showcase.png)
+![Naturalne umaszczenia muffalo, koni i świnek morskich](docs/screenshots/coats.jpg)
 
 ---
 

@@ -92,6 +92,14 @@ namespace AnimalXenogerms
                     {
                         map = Find.CurrentMap;
                         root = map.Center;
+                        scene = new[] { "coats", "recolor", "genes" }.FirstOrDefault(name => GenCommandLine.CommandLineArgPassed("axg_scene_" + name));
+                        if (scene != null)
+                        {
+                            // Screenshot mode: no checks, just one clean scene (-axg_scene_coats, _recolor, _genes).
+                            step = 4;
+                            stepRealTime = RealTime.LastRealTime;
+                            return;
+                        }
                         Log.Message(Tag + "natural genes: " + NaturalGenes.Summary(false));
                         if (GenCommandLine.CommandLineArgPassed("axg_dumpgenes"))
                         {
@@ -135,11 +143,25 @@ namespace AnimalXenogerms
                     Next();
                     break;
                 case 4:
-                    Showcase();
+                    if (scene != null)
+                    {
+                        Scene();
+                    }
+                    else
+                    {
+                        Showcase();
+                    }
                     Next();
                     break;
                 case 5:
-                    Find.CameraDriver.SetRootPosAndSize(showcaseCenter, 13f);
+                    Find.CameraDriver.SetRootPosAndSize(showcaseCenter, showcaseSize);
+                    if (inspected != null && waited > 1.5f)
+                    {
+                        Find.Selector.ClearSelection();
+                        Find.Selector.Select(inspected, playSound: false, forceDesignatorDeselect: false);
+                        InspectPaneUtility.OpenTab(typeof(ITab_Genes));
+                        inspected = null;
+                    }
                     if (waited > 25f)
                     {
                         Next();
@@ -152,6 +174,125 @@ namespace AnimalXenogerms
         }
 
         private static Vector3 showcaseCenter;
+        private static float showcaseSize = 13f;
+        private static string scene;
+        private static Pawn inspected;
+
+        /// <summary>A cleared, sunlit patch of soil with nothing and nobody on it.</summary>
+        private static void ClearStage(CellRect rect)
+        {
+            foreach (IntVec3 cell in rect.ClipInsideMap(map))
+            {
+                foreach (Thing thing in cell.GetThingList(map).ToList())
+                {
+                    if (thing is Pawn pawn)
+                    {
+                        pawn.DeSpawn();
+                    }
+                    else if (thing.def.destroyable)
+                    {
+                        thing.Destroy();
+                    }
+                }
+                map.roofGrid.SetRoof(cell, null);
+                map.terrainGrid.SetTerrain(cell, TerrainDefOf.Soil);
+                map.fogGrid.Unfog(cell);
+            }
+            int hour = GenLocalDate.HourOfDay(map);
+            Find.TickManager.DebugSetTicksGame(Find.TickManager.TicksGame + ((12 - hour + 24) % 24) * 2500);
+            Find.TickManager.CurTimeSpeed = TimeSpeed.Paused;
+        }
+
+        private static Pawn Place(string kind, IntVec3 cell, string gene = null, bool xenogene = false)
+        {
+            PawnKindDef kindDef = PawnKindDef.Named(kind);
+            PawnGenerationRequest request = new PawnGenerationRequest(kindDef, Faction.OfPlayer, forceGenerateNewPawn: true,
+                fixedBiologicalAge: kindDef.RaceProps.lifeExpectancy * 0.4f, fixedGender: Gender.Female);
+            Pawn pawn = PawnGenerator.GeneratePawn(request);
+            GenSpawn.Spawn(pawn, cell, map, Rot4.East);
+            if (gene != null)
+            {
+                ForceCoat(pawn, Gene(gene), xenogene);
+            }
+            return pawn;
+        }
+
+        private static void HideInterface()
+        {
+            Traverse mode = Traverse.Create(Find.UIRoot).Field("screenshotMode");
+            if (mode.FieldExists())
+            {
+                mode.Field("active").SetValue(true);
+            }
+        }
+
+        /// <summary>One clean scene for a screenshot, without the checks: only the animals, in daylight.</summary>
+        private static void Scene()
+        {
+            IntVec3 origin = root + new IntVec3(-9, 0, -4);
+            ClearStage(CellRect.FromLimits(origin.x - 12, origin.z - 10, origin.x + 32, origin.z + 22));
+            if (scene == "coats")
+            {
+                string[] muffalo = { "AXG_Hair_StormBlue", "AXG_Hair_SlateBlue", "AXG_Hair_MistBlue" };
+                string[] horses = { "Hair_Gray", "Hair_ReddishBrown", "AXG_Hair_Dun", "AXG_Hair_SteelGray", "Hair_DarkBlack", "AXG_Hair_Tawny", "Hair_DarkReddish" };
+                string[] guineaPigs = { "Hair_Gray", "AXG_Hair_Cream", "AXG_Hair_SteelGray", "AXG_Hair_Dun", "Hair_DarkBrown", "Hair_DarkBlack" };
+                for (int i = 0; i < muffalo.Length; i++)
+                {
+                    Place("Muffalo", origin + new IntVec3(6 + i * 3, 0, 6), muffalo[i]);
+                }
+                for (int i = 0; i < horses.Length; i++)
+                {
+                    Place("Horse", origin + new IntVec3(i * 3, 0, 3), horses[i]);
+                }
+                for (int i = 0; i < guineaPigs.Length; i++)
+                {
+                    Place("GuineaPig", origin + new IntVec3(2 + i * 3, 0, 0) , guineaPigs[i]);
+                }
+                showcaseCenter = (origin + new IntVec3(9, 0, 3)).ToVector3Shifted();
+                showcaseSize = 7.5f;
+                HideInterface();
+            }
+            else if (scene == "recolor")
+            {
+                string[] colors = { null, "Hair_DarkBrown", "Hair_SnowWhite", "Hair_Blonde", "Hair_Pink", "Hair_LightTeal", "Hair_InkBlack" };
+                for (int i = 0; i < colors.Length; i++)
+                {
+                    Place("Muffalo", origin + new IntVec3(i * 3, 0, 9), colors[i], xenogene: true);
+                }
+                string[] species = { "Bear_Grizzly", "Panther", "Cow", "Deer", "Pig", "Cat", "LabradorRetriever" };
+                string[] rows = { null, "Hair_SnowWhite", "Hair_Blonde" };
+                for (int row = 0; row < rows.Length; row++)
+                {
+                    for (int i = 0; i < species.Length; i++)
+                    {
+                        Place(species[i], origin + new IntVec3(i * 3, 0, 6 - row * 3), rows[row], xenogene: true);
+                    }
+                }
+                showcaseCenter = (origin + new IntVec3(9, 0, 4)).ToVector3Shifted() + new Vector3(0f, 0f, 0.5f);
+                showcaseSize = 8.5f;
+                HideInterface();
+            }
+            else
+            {
+                Pawn pawn = Place("Muffalo", origin + new IntVec3(9, 0, 3), "AXG_Hair_StormBlue");
+                foreach (string gene in new[] { "FireSpew", "Aggression_DeadCalm", "Learning_Fast", "Robust", "MoveSpeed_Quick", "Hair_Pink", "Skin_Blue" })
+                {
+                    GeneDef def = DefDatabase<GeneDef>.GetNamedSilentFail(gene);
+                    if (def != null && AnimalGeneCompat.IsCompatible(def))
+                    {
+                        pawn.genes.AddGene(def, xenogene: true);
+                    }
+                }
+                pawn.Drawer.renderer.SetAllGraphicsDirty();
+                Place("Muffalo", origin + new IntVec3(13, 0, 4), "AXG_Hair_SlateBlue");
+                Place("Muffalo", origin + new IntVec3(12, 0, 1), "AXG_Hair_MistBlue");
+                inspected = pawn;
+                Prefs.AdaptiveTrainingEnabled = false;   // no learning helper in the picture
+                showcaseCenter = (origin + new IntVec3(4, 0, 1)).ToVector3Shifted() + new Vector3(0.3f, 0f, 0.4f);
+                showcaseSize = 6f;
+            }
+            Log.Message(Tag + "showcase ready");
+        }
 
         private static GeneDef Gene(string name) => DefDatabase<GeneDef>.GetNamed(name);
 
@@ -778,6 +919,8 @@ namespace AnimalXenogerms
         private static void Finish()
         {
             finished = true;
+            Log.Message(Tag + $"coat textures generated: {CoatRecolor.Generated} in {CoatRecolor.GeneratedMs:0.0} ms, slowest {CoatRecolor.SlowestMs:0.0} ms"
+                + $" (reading {CoatRecolor.ReadMs:0.0} ms, painting {CoatRecolor.PaintMs:0.0} ms, upload {CoatRecolor.UploadMs:0.0} ms, {CoatRecolor.Pixels} pixels)");
             Log.Message(Tag + (failures == 0 ? "RESULT: ALL " + checks + " PASSED" : "RESULT: " + failures + " OF " + checks + " FAILED"));
             Root.Shutdown();
         }
