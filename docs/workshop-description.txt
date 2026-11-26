@@ -33,7 +33,9 @@ Checked with Dubs Performance Analyzer on one save with 660 animals at speed 3 (
 [*]All of the mod's Harmony patches together: 0.18 ms per frame, 0.01 to 0.05 µs per call.
 [*]About 0.08 µs per animal per tick, and nothing when there are no animals. A colony with 100 animals spends well under 1% of its tick on the mod.
 [/list]
-The Analyzer screenshots are in the gallery; the benchmark is in the repository (tools/bench).
+[img]https://raw.githubusercontent.com/JayKey/rimworld-animal-xenogerms/main/docs/screenshots/performance-tick.png[/img]
+[img]https://raw.githubusercontent.com/JayKey/rimworld-animal-xenogerms/main/docs/screenshots/performance-patches.png[/img]
+The benchmark that made these screenshots is in the repository (tools/bench).
 
 [h2]Requirements and compatibility[/h2]
 [list]
