@@ -357,7 +357,8 @@ from the Steam workshop folder).
 The game uploads the whole mod folder to the Workshop, so releases go out from a clean copy. `tools/release.sh build`
 compiles and copies only what the game needs into `../animal-xenogerms-release`; `use-release` and `use-dev` switch
 the game's `Mods/AnimalXenogerms` link between that copy and this repository; `save-id` copies
-`About/PublishedFileId.txt`, written by the first upload, back here. The Workshop page text is in
+`About/PublishedFileId.txt`, written by the first upload, back here (`build` also does that before it replaces the
+copy, so the Workshop id can't be lost). The Workshop page text is in
 `docs/workshop-description.txt`.
 
 ## Planned

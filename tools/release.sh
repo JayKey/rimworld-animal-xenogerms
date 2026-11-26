@@ -32,6 +32,12 @@ case "${1:-}" in
 build)
 	dotnet build -c Release "$REPO/Source/AnimalXenogerms" --nologo -v quiet
 	dotnet build -c Release "$REPO/Source/AnimalXenogerms.VPE" --nologo -v quiet
+	# The first upload wrote the Workshop id into the release folder. Without it the next upload would create a
+	# second Workshop item, so it is rescued before the folder is rebuilt.
+	if [ -f "$RELEASE_DIR/About/PublishedFileId.txt" ] && [ ! -f "$REPO/About/PublishedFileId.txt" ]; then
+		cp "$RELEASE_DIR/About/PublishedFileId.txt" "$REPO/About/PublishedFileId.txt"
+		echo "Saved Workshop id $(cat "$REPO/About/PublishedFileId.txt") to About/PublishedFileId.txt; commit it."
+	fi
 	rm -rf "$RELEASE_DIR"
 	mkdir -p "$RELEASE_DIR"
 	for item in "${CONTENT[@]}"; do
